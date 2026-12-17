@@ -1,0 +1,37 @@
+{
+  "confirmed_per_second": 2480.9,
+  "confirmed_seconds": 51.594775,
+  "connect_ms": {
+    "p50": 8.841,
+    "p95": 199.294,
+    "p99": 218.87
+  },
+  "connect_seconds": 0.234083,
+  "connections": 128,
+  "delivered": 128000,
+  "delivery_ms": {
+    "p50": 25.2,
+    "p95": 31.767,
+    "p99": 36.115
+  },
+  "dropped": 0,
+  "durable": true,
+  "messages_per_pair": 2000,
+  "messages_per_second": 2481.1,
+  "pairs": 64,
+  "pattern": "exact",
+  "payload_bytes": 32,
+  "published": 128000,
+  "qos": 1,
+  "reconnect_ms": {
+    "p50": 6.541,
+    "p95": 228.992,
+    "p99": 248.811
+  },
+  "reconnect_seconds": 0.262627,
+  "reconnected": 128,
+  "resumed": 64,
+  "seconds": 51.59093,
+  "subscriptions": 64,
+  "verified": 128000
+}

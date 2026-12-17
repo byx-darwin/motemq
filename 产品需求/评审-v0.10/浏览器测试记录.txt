@@ -1,0 +1,46 @@
+
+[base.cjs]
+OK 8 menu groups / 32 routes
+OK trends, node drilldown, subscribe, validation, topic lookup, unsubscribe, trace, kick
+OK blocked, disabled ban, connect, subscribe, publish, ack, feedback, deny, log trace, disconnect
+OK rules, connection dependencies, settings, filter and pagination, quick search, help, protocol gateway
+width scan [] network [] errors []
+OK 15 legacy links show MQTT only
+
+[regression.cjs]
+R01 PASS | partial overlap, revoke existing, restore, edit, toggle, delete, target ACL on management actions
+R02/R03 PASS | local handover guide, role-aware nav, switch operator, protect current, disable and restore demo user
+R04 PASS | operator / target / QoS before and after distinct from SUBACK and UNSUBACK
+R05 PASS | trailing-space topic and filter, leading newline, UTF-8, markup, 0-byte message
+R06/R07 UI scope PASS | session and TCP guidance only, no backend test
+R08/R09 PASS | filter lookup, read-only SSL & WS rows; no HTTP requests or script errors
+
+[enterprise.cjs]
+PASS 未绑定拒绝、回到本地登录、逐项绑定及取消，无新增用户
+PASS 企业微信、钉钉、飞书分别登录、解绑、会话失效、重新绑定
+PASS 身份冲突不覆盖，停用账户不能登录，改名后绑定保留
+PASS 平台停用、外网中断本地登录、删除账户移除绑定
+PASS 320 / 390 / 768 / 1024 / 1280 无整页溢出、脚本错误或外部 HTTP 请求
+
+[foundation.cjs]
+PASS 24 routes/tabs x 6 widths, 320–1440 px
+PASS read-only navigation, quick search, deep links, actions, role request, review and new access
+PASS API scope intersection, hidden menu vs direct authorized URL, department reference and role assignment
+PASS separate account application, approval, rejection and tracking
+PASS bucket reference, storage locations, templates, mock verification and incident review
+PASS default and personal limits, step-up, session revocation, email, TOTP and audit. No HTTP calls or script errors.
+
+[review.cjs]
+PASS F1/F2/F5 multi-role add, remove, retained scope, preview draft, immutable baseline, session isolation
+PASS F3 role, department and target changes invalidate prior request. Reapplication uses independent ID.
+PASS F4/F6 approval requires assignment and delegation, separate comments, activation pending, one-time proof and correlated approval audit
+PASS F6/F10/F11 reissue, 32/33 character boundary, withdrawal and off-network host recovery with mandatory authenticator
+PASS F7/F8 stable bucket reference, cleanup failure, SMTP allowlist, failure audit, SMS resend and attempts, MQTT step-up and audit
+PASS F9 help and navigation scoped to active user, including standalone enterprise settings
+PASS storage modes, unconfigured, all read/write outcomes, SMS expiry / success / non-reuse, mobile navigation, role preview, invalidation and actions
+PASS expiry and retry preserves input, named controls, inline error visible, 1440/390/320 dialog width
+
+[checklinks.cjs]
+32 named links aligned with page titles
+subscription replacement QoS 1 -> 0 verified, stable count
+reload resets test data

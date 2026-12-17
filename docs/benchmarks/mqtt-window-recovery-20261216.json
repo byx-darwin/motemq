@@ -1,0 +1,661 @@
+{
+  "broker_sha256": {
+    "base": "0e9c1ca9042ea0299489debecee63d95a723247603d0f5431527dcf0d03491e4",
+    "final": "bcd2aac4a42b1b816ba7c8f1224765b8d1eb62ad4797bfd8bddb0adb0689a981",
+    "verified": "dd014401eae7c2202a3a9ca3c2497b8d424f92fc6945fe190326917d9f352b05"
+  },
+  "recovery.jsonl": [
+    {"trial": 1, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 2, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 3, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 4, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 5, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 6, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 7, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 8, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 9, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 10, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 11, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 12, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 13, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 14, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 15, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 16, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 17, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 18, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 19, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 20, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 21, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 22, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 23, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 24, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 25, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 26, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 27, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 28, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 29, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 30, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 1, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 2, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 3, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 4, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 5, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 6, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 7, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 8, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 9, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 10, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 11, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 12, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 13, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 14, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 15, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 16, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 17, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 18, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 19, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 20, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 21, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 22, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 23, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 24, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 25, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 26, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 27, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 28, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 29, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 30, "partial": true, "earlier": 0, "recovered": 4, "dup": 4}
+  ],
+  "window-acks.jsonl": [
+    {"trial": 1, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 2, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 3, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 4, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 5, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 6, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 7, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 8, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 9, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 10, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 11, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 12, "partial": false, "earlier": 0, "recovered": 8, "dup": 0},
+    {"trial": 13, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 14, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 15, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 16, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 17, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 18, "partial": false, "earlier": 0, "recovered": 8, "dup": 0},
+    {"trial": 19, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 20, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 21, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 22, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 23, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 24, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 25, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 26, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 27, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 28, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 29, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 30, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 1, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 2, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 3, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 4, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 5, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 6, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 7, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 8, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 9, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 10, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 11, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 12, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 13, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 14, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 15, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 16, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 17, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 18, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 19, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 20, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 21, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 22, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 23, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 24, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 25, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 26, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 27, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 28, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 29, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 30, "partial": true, "earlier": 0, "recovered": 4, "dup": 4}
+  ],
+  "verified-replay.jsonl": [
+    {"trial": 1, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 2, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 3, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 4, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 5, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 6, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 7, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 8, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 9, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 10, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 11, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 12, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 13, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 14, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 15, "partial": false, "earlier": 0, "recovered": 8, "dup": 0},
+    {"trial": 16, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 17, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 18, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 19, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 20, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 21, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 22, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 23, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 24, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 25, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 26, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 27, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 28, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 29, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 30, "partial": false, "earlier": 0, "recovered": 8, "dup": 8},
+    {"trial": 1, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 2, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 3, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 4, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 5, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 6, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 7, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 8, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 9, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 10, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 11, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 12, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 13, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 14, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 15, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 16, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 17, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 18, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 19, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 20, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 21, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 22, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 23, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 24, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 25, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 26, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 27, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 28, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 29, "partial": true, "earlier": 0, "recovered": 4, "dup": 4},
+    {"trial": 30, "partial": true, "earlier": 0, "recovered": 4, "dup": 4}
+  ],
+  "crash.json": [
+    {"cycle": 1, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 2, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 3, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 4, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 5, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 6, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 7, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 8, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 9, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 10, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 11, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 12, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 13, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 14, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 15, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 16, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 17, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 18, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 19, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 20, "pending": 16, "dup": 4, "fresh": 12}
+  ],
+  "crash-final.json": [
+    {"cycle": 1, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 2, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 3, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 4, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 5, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 6, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 7, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 8, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 9, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 10, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 11, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 12, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 13, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 14, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 15, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 16, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 17, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 18, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 19, "pending": 16, "dup": 4, "fresh": 12},
+    {"cycle": 20, "pending": 16, "dup": 4, "fresh": 12}
+  ],
+  "cycle": {
+    "active_seconds": 146.966731,
+    "connections": 2,
+    "deliveries_per_second": 891.8,
+    "dropped": 0,
+    "durable": true,
+    "finished_rss_kib": 12848,
+    "finished_storage": {
+      "cacheBytes": 2322,
+      "commits": 16565,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 1090220
+    },
+    "max_rss_kib": 12832,
+    "messages_per_round": 65536,
+    "min_rss_kib": 10032,
+    "occupied_after": 0,
+    "payload_bytes": 32,
+    "published": 131072,
+    "publishes_per_second": 891.8,
+    "ready_rss_kib": 10032,
+    "ready_storage": {
+      "cacheBytes": 2322,
+      "commits": 3,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 590
+    },
+    "reconnects": 1,
+    "rounds": 2,
+    "samples": [
+      {
+        "cycles": 0,
+        "elapsed": 74.843,
+        "publish_ack_ms": {
+          "p50": 7.628,
+          "p95": 15.838,
+          "p99": 21.792
+        },
+        "published": 65536,
+        "rss_kib": 11488,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 8316,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 2697680
+        },
+        "window_ms": {
+          "p50": 7.941,
+          "p95": 16.318,
+          "p99": 24.044
+        },
+        "written_bytes": 145199104
+      },
+      {
+        "cycles": 1,
+        "elapsed": 147.016,
+        "publish_ack_ms": {
+          "p50": 7.685,
+          "p95": 15.736,
+          "p99": 19.838
+        },
+        "published": 131072,
+        "rss_kib": 12832,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 16565,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 1090220
+        },
+        "window_ms": {
+          "p50": 7.955,
+          "p95": 16.018,
+          "p99": 21.216
+        },
+        "written_bytes": 290623488
+      }
+    ],
+    "seconds": 147.016,
+    "subscribers": 1,
+    "verified": 131072,
+    "window": 8,
+    "worker_max": 0,
+    "worker_min": 0,
+    "workers": 0,
+    "written_bytes": 290623488,
+    "written_per_payload_byte": 69.29
+  },
+  "soak": {
+    "active_seconds": 188.501138,
+    "connections": 1033,
+    "deliveries_per_second": 1172.8,
+    "dropped": 0,
+    "durable": true,
+    "finished_rss_kib": 30704,
+    "finished_storage": {
+      "cacheBytes": 2322,
+      "commits": 27798,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 3577342
+    },
+    "held_rounds": 12,
+    "max_rss_kib": 32000,
+    "messages_per_round": 2047,
+    "min_rss_kib": 22048,
+    "occupied_after": 0,
+    "payload_bytes": 512,
+    "published": 24564,
+    "publishes_per_second": 130.3,
+    "ready_rss_kib": 22048,
+    "ready_storage": {
+      "cacheBytes": 2322,
+      "commits": 52,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 219808
+    },
+    "reconnects": 4,
+    "rounds": 12,
+    "samples": [
+      {
+        "cycles": 0,
+        "elapsed": 9.898,
+        "publish_ack_ms": {
+          "p50": 62.724,
+          "p95": 93.149,
+          "p99": 114.942
+        },
+        "published": 2047,
+        "rss_kib": 30624,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 2412,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 2375381
+        },
+        "window_ms": {
+          "p50": 74.691,
+          "p95": 104.661,
+          "p99": 125.49
+        },
+        "written_bytes": 45654016
+      },
+      {
+        "cycles": 1,
+        "elapsed": 45.633,
+        "publish_ack_ms": {
+          "p50": 89.484,
+          "p95": 147.054,
+          "p99": 204.743
+        },
+        "published": 8188,
+        "rss_kib": 29136,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 9425,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 752620
+        },
+        "window_ms": {
+          "p50": 104.056,
+          "p95": 165.02,
+          "p99": 225.802
+        },
+        "written_bytes": 185667584
+      },
+      {
+        "cycles": 1,
+        "elapsed": 77.798,
+        "publish_ack_ms": {
+          "p50": 118.191,
+          "p95": 172.953,
+          "p99": 246.604
+        },
+        "published": 12282,
+        "rss_kib": 30912,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 14101,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 1509619
+        },
+        "window_ms": {
+          "p50": 139.055,
+          "p95": 205.922,
+          "p99": 262.924
+        },
+        "written_bytes": 278777856
+      },
+      {
+        "cycles": 2,
+        "elapsed": 115.666,
+        "publish_ack_ms": {
+          "p50": 98.963,
+          "p95": 198.784,
+          "p99": 226.319
+        },
+        "published": 16376,
+        "rss_kib": 31616,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 18641,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 1958759
+        },
+        "window_ms": {
+          "p50": 123.486,
+          "p95": 236.537,
+          "p99": 259.981
+        },
+        "written_bytes": 369504256
+      },
+      {
+        "cycles": 3,
+        "elapsed": 154.118,
+        "publish_ack_ms": {
+          "p50": 112.31,
+          "p95": 199.173,
+          "p99": 235.062
+        },
+        "published": 20470,
+        "rss_kib": 27072,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 23193,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 2636449
+        },
+        "window_ms": {
+          "p50": 132.932,
+          "p95": 220.047,
+          "p99": 267.56
+        },
+        "written_bytes": 461078528
+      },
+      {
+        "cycles": 4,
+        "elapsed": 189.59,
+        "publish_ack_ms": {
+          "p50": 121.981,
+          "p95": 178.069,
+          "p99": 209.329
+        },
+        "published": 24564,
+        "rss_kib": 30432,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 27798,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 3577342
+        },
+        "window_ms": {
+          "p50": 145.255,
+          "p95": 213.699,
+          "p99": 255.757
+        },
+        "written_bytes": 553615360
+      }
+    ],
+    "seconds": 189.59,
+    "subscribers": 8,
+    "verified": 221076,
+    "window": 16,
+    "worker_max": 24,
+    "worker_min": 12,
+    "workers": 1024,
+    "written_bytes": 553615360,
+    "written_per_payload_byte": 4.891
+  },
+  "slow-verified": {
+    "active_seconds": 126.324895,
+    "connections": 137,
+    "deliveries_per_second": 2027.8,
+    "dropped": 0,
+    "durable": true,
+    "finished_rss_kib": 21392,
+    "finished_storage": {
+      "cacheBytes": 2322,
+      "commits": 14124,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 3534939
+    },
+    "held_rounds": 14,
+    "max_rss_kib": 22960,
+    "messages_per_round": 2033,
+    "min_rss_kib": 10784,
+    "occupied_after": 0,
+    "payload_bytes": 32,
+    "published": 28462,
+    "publishes_per_second": 225.3,
+    "ready_rss_kib": 10784,
+    "ready_storage": {
+      "cacheBytes": 2322,
+      "commits": 11,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 29387
+    },
+    "reconnects": 3,
+    "rounds": 14,
+    "samples": [
+      {
+        "cycles": 0,
+        "elapsed": 7.36,
+        "publish_ack_ms": {
+          "p50": 12.522,
+          "p95": 28.527,
+          "p99": 61.387
+        },
+        "published": 2033,
+        "rss_kib": 18336,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 1019,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 1314508
+        },
+        "window_ms": {
+          "p50": 25.085,
+          "p95": 54.12,
+          "p99": 110.556
+        },
+        "written_bytes": 19734528
+      },
+      {
+        "cycles": 1,
+        "elapsed": 42.666,
+        "publish_ack_ms": {
+          "p50": 19.524,
+          "p95": 31.437,
+          "p99": 53.109
+        },
+        "published": 12198,
+        "rss_kib": 22832,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 6068,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 4049741
+        },
+        "window_ms": {
+          "p50": 38.909,
+          "p95": 54.924,
+          "p99": 89.644
+        },
+        "written_bytes": 122380288
+      },
+      {
+        "cycles": 2,
+        "elapsed": 76.571,
+        "publish_ack_ms": {
+          "p50": 19.669,
+          "p95": 31.823,
+          "p99": 82.808
+        },
+        "published": 18297,
+        "rss_kib": 22352,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 9079,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 4214950
+        },
+        "window_ms": {
+          "p50": 40.223,
+          "p95": 63.576,
+          "p99": 172.963
+        },
+        "written_bytes": 184074240
+      },
+      {
+        "cycles": 3,
+        "elapsed": 106.76,
+        "publish_ack_ms": {
+          "p50": 15.896,
+          "p95": 27.62,
+          "p99": 35.04
+        },
+        "published": 24396,
+        "rss_kib": 22688,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 12096,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 376634
+        },
+        "window_ms": {
+          "p50": 33.294,
+          "p95": 52.007,
+          "p99": 92.4
+        },
+        "written_bytes": 246009856
+      },
+      {
+        "cycles": 3,
+        "elapsed": 127.026,
+        "publish_ack_ms": {
+          "p50": 18.929,
+          "p95": 29.232,
+          "p99": 42.16
+        },
+        "published": 28462,
+        "rss_kib": 21360,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 14124,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 3534939
+        },
+        "window_ms": {
+          "p50": 38.401,
+          "p95": 54.6,
+          "p99": 77.284
+        },
+        "written_bytes": 287342592
+      }
+    ],
+    "seconds": 127.026,
+    "subscribers": 8,
+    "verified": 256158,
+    "window": 8,
+    "worker_max": 224,
+    "worker_min": 14,
+    "workers": 128,
+    "written_bytes": 287342592,
+    "written_per_payload_byte": 35.054
+  }
+}

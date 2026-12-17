@@ -1,0 +1,24 @@
+[package]
+name = "motemqctl"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+mqtt-auth.workspace = true
+motemq-core.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rpassword = "7"
+rustls-pki-types = { version = "1", features = ["std"] }
+webpki = { package = "rustls-webpki", version = "0.103" }
+zeroize = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,47 @@
+[workspace]
+# `apps/web` is a Vite/TypeScript frontend and is not a Rust crate, so it is
+# excluded from the Cargo workspace members.
+members = ["crates/*", "apps/server", "apps/broker", "apps/cli"]
+exclude = ["apps/web"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+authors = ["byx-darwin"]
+edition = "2024"
+rust-version = "1.99.0"
+license = "MIT"
+repository = "https://github.com/byx-darwin/motemq"
+readme = "README.md"
+
+[workspace.dependencies]
+anyhow = "1.0.105"
+prost = "0.14"
+prost-types = "0.14"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "macros", "time", "signal", "net", "io-util", "sync"] }
+
+subtle = "2"
+sha2 = "0.11"
+motemq-core = { path = "crates/core" }
+motemq-server-support = { path = "crates/server-support" }
+mqtt-auth = { path = "crates/mqtt-auth" }
+mqtt-protocol = { path = "crates/mqtt-protocol" }
+mqtt-router = { path = "crates/mqtt-router" }
+mqtt-storage = { path = "crates/mqtt-storage" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+todo = "deny"
+dbg_macro = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"

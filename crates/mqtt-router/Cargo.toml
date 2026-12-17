@@ -1,0 +1,33 @@
+[package]
+name = "mqtt-router"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+getrandom = "0.4"
+mqtt-auth.workspace = true
+mqtt-protocol.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+mqtt-storage.workspace = true
+prost.workspace = true
+anyhow.workspace = true
+sqlx = { version = "=0.9.1", optional = true, default-features = false, features = ["runtime-tokio", "sqlite-bundled"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+
+[features]
+rocksdb-import = []
+sqlite-import = ["dep:sqlx"]
+
+[[bin]]
+name = "motemq-import-sqlite"
+required-features = ["sqlite-import"]
+
+[lints]
+workspace = true

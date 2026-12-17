@@ -1,0 +1,1354 @@
+{
+  "broker_sha256": {
+    "base": "29422a4a28a5a5c0733f4cbf2c3bbbb2afe969cbe66d4f9d14d853e2afc34121",
+    "final": "ae227bb4b911e1ba19292097995c2cc4ac480e282ca46e875ad614e2aadc8ae3",
+    "prefetch": "25e9c66d0b1fd571e17cf12dcaaa88ca88a558d4dceec4c8ddad4c5bc6aa7879",
+    "measured": "532ef515f4773e379c73246046eb8df4622dcec4065225d5c8d8d49dd32bf4c6"
+  },
+  "serial_profile": [
+    {
+      "trial": 1,
+      "published": 1024,
+      "verified": 1024,
+      "dropped": 0,
+      "client_ack_ms": {
+        "first": 4.555,
+        "p50": 3.855,
+        "p95": 6.644,
+        "p99": 9.818
+      },
+      "sync_ms": {
+        "p50": 3.679354,
+        "p99": 9.419
+      },
+      "storage_ms": {
+        "p50": 3.7047705,
+        "p99": 9.449333
+      },
+      "broker_ms": {
+        "p50": 3.73375,
+        "p99": 9.501333
+      },
+      "other_ms": {
+        "p50": 0.06618750000000007,
+        "p99": 0.42895799999999973
+      },
+      "slowest_11_sync_percent": 99.091,
+      "slowest_11": [
+        {
+          "packet_id": 641,
+          "sync_ms": 9.419,
+          "storage_ms": 9.449333,
+          "broker_ms": 9.501333
+        },
+        {
+          "packet_id": 643,
+          "sync_ms": 9.509625,
+          "storage_ms": 9.540083,
+          "broker_ms": 9.5745
+        },
+        {
+          "packet_id": 640,
+          "sync_ms": 9.471583,
+          "storage_ms": 9.517416,
+          "broker_ms": 9.57725
+        },
+        {
+          "packet_id": 401,
+          "sync_ms": 9.6285,
+          "storage_ms": 9.648958,
+          "broker_ms": 9.672541
+        },
+        {
+          "packet_id": 400,
+          "sync_ms": 9.649584,
+          "storage_ms": 9.689084,
+          "broker_ms": 9.750666
+        },
+        {
+          "packet_id": 644,
+          "sync_ms": 9.624791,
+          "storage_ms": 9.726292,
+          "broker_ms": 9.7885
+        },
+        {
+          "packet_id": 875,
+          "sync_ms": 9.740625,
+          "storage_ms": 9.770625,
+          "broker_ms": 9.810875
+        },
+        {
+          "packet_id": 750,
+          "sync_ms": 9.707625,
+          "storage_ms": 9.757292,
+          "broker_ms": 9.824083
+        },
+        {
+          "packet_id": 60,
+          "sync_ms": 9.881417,
+          "storage_ms": 9.90225,
+          "broker_ms": 9.9275
+        },
+        {
+          "packet_id": 927,
+          "sync_ms": 10.048958,
+          "storage_ms": 10.081666,
+          "broker_ms": 10.11175
+        },
+        {
+          "packet_id": 300,
+          "sync_ms": 10.093292,
+          "storage_ms": 10.142209,
+          "broker_ms": 10.214958
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "published": 1024,
+      "verified": 1024,
+      "dropped": 0,
+      "client_ack_ms": {
+        "first": 4.059,
+        "p50": 3.838,
+        "p95": 6.552,
+        "p99": 9.758
+      },
+      "sync_ms": {
+        "p50": 3.667771,
+        "p99": 9.435625
+      },
+      "storage_ms": {
+        "p50": 3.695729,
+        "p99": 9.466958
+      },
+      "broker_ms": {
+        "p50": 3.724375,
+        "p99": 9.55275
+      },
+      "other_ms": {
+        "p50": 0.06168750000000012,
+        "p99": 0.3500420000000002
+      },
+      "slowest_11_sync_percent": 94.577,
+      "slowest_11": [
+        {
+          "packet_id": 21,
+          "sync_ms": 9.345166,
+          "storage_ms": 9.434084,
+          "broker_ms": 9.55275
+        },
+        {
+          "packet_id": 366,
+          "sync_ms": 9.440666,
+          "storage_ms": 9.476416,
+          "broker_ms": 9.569917
+        },
+        {
+          "packet_id": 486,
+          "sync_ms": 9.544209,
+          "storage_ms": 9.562333,
+          "broker_ms": 9.590917
+        },
+        {
+          "packet_id": 19,
+          "sync_ms": 9.538042,
+          "storage_ms": 9.5835,
+          "broker_ms": 9.633292
+        },
+        {
+          "packet_id": 714,
+          "sync_ms": 9.567916,
+          "storage_ms": 9.603125,
+          "broker_ms": 9.635459
+        },
+        {
+          "packet_id": 136,
+          "sync_ms": 9.603542,
+          "storage_ms": 9.675875,
+          "broker_ms": 9.741417
+        },
+        {
+          "packet_id": 961,
+          "sync_ms": 9.72875,
+          "storage_ms": 9.753334,
+          "broker_ms": 9.7775
+        },
+        {
+          "packet_id": 483,
+          "sync_ms": 9.82475,
+          "storage_ms": 9.843,
+          "broker_ms": 9.867
+        },
+        {
+          "packet_id": 957,
+          "sync_ms": 9.830042,
+          "storage_ms": 9.864208,
+          "broker_ms": 9.908875
+        },
+        {
+          "packet_id": 485,
+          "sync_ms": 12.722459,
+          "storage_ms": 12.741459,
+          "broker_ms": 12.759625
+        },
+        {
+          "packet_id": 247,
+          "sync_ms": 11.941792,
+          "storage_ms": 12.010833,
+          "broker_ms": 17.420125
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "published": 1024,
+      "verified": 1024,
+      "dropped": 0,
+      "client_ack_ms": {
+        "first": 3.424,
+        "p50": 3.854,
+        "p95": 6.842,
+        "p99": 9.761
+      },
+      "sync_ms": {
+        "p50": 3.6763545,
+        "p99": 9.119417
+      },
+      "storage_ms": {
+        "p50": 3.708896,
+        "p99": 9.222417
+      },
+      "broker_ms": {
+        "p50": 3.734958,
+        "p99": 9.335542
+      },
+      "other_ms": {
+        "p50": 0.06083399999999983,
+        "p99": 0.5727080000000004
+      },
+      "slowest_11_sync_percent": 98.892,
+      "slowest_11": [
+        {
+          "packet_id": 562,
+          "sync_ms": 9.221,
+          "storage_ms": 9.283875,
+          "broker_ms": 9.335542
+        },
+        {
+          "packet_id": 1022,
+          "sync_ms": 9.119417,
+          "storage_ms": 9.222417,
+          "broker_ms": 9.430292
+        },
+        {
+          "packet_id": 810,
+          "sync_ms": 9.474625,
+          "storage_ms": 9.503917,
+          "broker_ms": 9.538708
+        },
+        {
+          "packet_id": 920,
+          "sync_ms": 9.552416,
+          "storage_ms": 9.592209,
+          "broker_ms": 9.613958
+        },
+        {
+          "packet_id": 811,
+          "sync_ms": 9.62025,
+          "storage_ms": 9.652083,
+          "broker_ms": 9.690125
+        },
+        {
+          "packet_id": 918,
+          "sync_ms": 9.681708,
+          "storage_ms": 9.703708,
+          "broker_ms": 9.730209
+        },
+        {
+          "packet_id": 338,
+          "sync_ms": 9.724291,
+          "storage_ms": 9.740084,
+          "broker_ms": 9.761833
+        },
+        {
+          "packet_id": 214,
+          "sync_ms": 9.759208,
+          "storage_ms": 9.786542,
+          "broker_ms": 9.805416
+        },
+        {
+          "packet_id": 679,
+          "sync_ms": 9.944083,
+          "storage_ms": 9.975042,
+          "broker_ms": 10.020167
+        },
+        {
+          "packet_id": 99,
+          "sync_ms": 10.012542,
+          "storage_ms": 10.067583,
+          "broker_ms": 10.157709
+        },
+        {
+          "packet_id": 94,
+          "sync_ms": 10.325625,
+          "storage_ms": 10.402416,
+          "broker_ms": 10.54425
+        }
+      ]
+    }
+  ],
+  "hold_first": {
+    "hold_first": true,
+    "recycle": 30,
+    "requested_seconds": 240,
+    "active_seconds": 235.624519,
+    "connections": 1033,
+    "deliveries_per_second": 7271.5,
+    "dropped": 0,
+    "durable": true,
+    "finished_rss_kib": 37040,
+    "finished_storage": {
+      "cacheBytes": 2322,
+      "commits": 26914,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 478924
+    },
+    "held_rounds": 93,
+    "max_rss_kib": 38112,
+    "messages_per_round": 2047,
+    "min_rss_kib": 23056,
+    "occupied_after": 0,
+    "payload_bytes": 512,
+    "published": 190371,
+    "publishes_per_second": 807.9,
+    "ready_rss_kib": 23056,
+    "ready_storage": {
+      "cacheBytes": 2322,
+      "commits": 38,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 218730
+    },
+    "reconnects": 7,
+    "rounds": 93,
+    "samples": [
+      {
+        "cycles": 0,
+        "elapsed": 2.829,
+        "publish_ack_ms": {
+          "first": 8.091,
+          "p50": 9.818,
+          "p95": 18.518,
+          "p99": 20.776
+        },
+        "published": 2047,
+        "rss_kib": 30864,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 326,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 3382007
+        },
+        "window_ms": {
+          "first": 22.878,
+          "p50": 19.869,
+          "p95": 33.889,
+          "p99": 60.01
+        },
+        "written_bytes": 9433088
+      },
+      {
+        "cycles": 1,
+        "elapsed": 34.34,
+        "publish_ack_ms": {
+          "first": 14.179,
+          "p50": 7.867,
+          "p95": 15.986,
+          "p99": 24.293
+        },
+        "published": 36846,
+        "rss_kib": 37040,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 5320,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 2924900
+        },
+        "window_ms": {
+          "first": 24.166,
+          "p50": 16.759,
+          "p95": 35.985,
+          "p99": 45.482
+        },
+        "written_bytes": 180895744
+      },
+      {
+        "cycles": 2,
+        "elapsed": 68.318,
+        "publish_ack_ms": {
+          "first": 9.417,
+          "p50": 12.219,
+          "p95": 36.345,
+          "p99": 93.93
+        },
+        "published": 59363,
+        "rss_kib": 34912,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 8549,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 482291
+        },
+        "window_ms": {
+          "first": 28.953,
+          "p50": 26.138,
+          "p95": 70.669,
+          "p99": 191.513
+        },
+        "written_bytes": 307167232
+      },
+      {
+        "cycles": 3,
+        "elapsed": 102.337,
+        "publish_ack_ms": {
+          "first": 7.543,
+          "p50": 19.185,
+          "p95": 56.344,
+          "p99": 80.839
+        },
+        "published": 75739,
+        "rss_kib": 34368,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 11166,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 1725082
+        },
+        "window_ms": {
+          "first": 33.244,
+          "p50": 36.116,
+          "p95": 98.461,
+          "p99": 117.569
+        },
+        "written_bytes": 393277440
+      },
+      {
+        "cycles": 4,
+        "elapsed": 132.814,
+        "publish_ack_ms": {
+          "first": 77.878,
+          "p50": 7.695,
+          "p95": 13.54,
+          "p99": 36.86
+        },
+        "published": 96209,
+        "rss_kib": 36320,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 13971,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 2344258
+        },
+        "window_ms": {
+          "first": 86.961,
+          "p50": 15.953,
+          "p95": 23.531,
+          "p99": 41.95
+        },
+        "written_bytes": 508575744
+      },
+      {
+        "cycles": 5,
+        "elapsed": 164.189,
+        "publish_ack_ms": {
+          "first": 4.404,
+          "p50": 4.703,
+          "p95": 13.561,
+          "p99": 16.239
+        },
+        "published": 126914,
+        "rss_kib": 37120,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 18180,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 3502459
+        },
+        "window_ms": {
+          "first": 10.086,
+          "p50": 9.367,
+          "p95": 24.042,
+          "p99": 45.03
+        },
+        "written_bytes": 673218560
+      },
+      {
+        "cycles": 6,
+        "elapsed": 197.541,
+        "publish_ack_ms": {
+          "first": 6.358,
+          "p50": 11.987,
+          "p95": 29.952,
+          "p99": 107.695
+        },
+        "published": 161713,
+        "rss_kib": 36720,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 22930,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 2073732
+        },
+        "window_ms": {
+          "first": 25.705,
+          "p50": 24.981,
+          "p95": 45.248,
+          "p99": 124.096
+        },
+        "written_bytes": 857772032
+      },
+      {
+        "cycles": 7,
+        "elapsed": 230.117,
+        "publish_ack_ms": {
+          "first": 9.147,
+          "p50": 12.871,
+          "p95": 26.176,
+          "p99": 64.36
+        },
+        "published": 180136,
+        "rss_kib": 33600,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 25484,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 1448454
+        },
+        "window_ms": {
+          "first": 30.767,
+          "p50": 26.035,
+          "p95": 47.8,
+          "p99": 78.68
+        },
+        "written_bytes": 964624384
+      },
+      {
+        "cycles": 7,
+        "elapsed": 241.362,
+        "publish_ack_ms": {
+          "first": 6.41,
+          "p50": 6.147,
+          "p95": 15.091,
+          "p99": 33.126
+        },
+        "published": 190371,
+        "rss_kib": 36992,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 26914,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 478924
+        },
+        "window_ms": {
+          "first": 18.078,
+          "p50": 13.135,
+          "p95": 32.299,
+          "p99": 53.536
+        },
+        "written_bytes": 1014951936
+      }
+    ],
+    "seconds": 241.362,
+    "subscribers": 8,
+    "verified": 1713339,
+    "window": 16,
+    "worker_max": 186,
+    "worker_min": 93,
+    "workers": 1024,
+    "written_bytes": 1014951936,
+    "written_per_payload_byte": 1.157
+  },
+  "replay": [
+    {
+      "trial": 1,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 2,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 3,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 4,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 5,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 6,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 7,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 8,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 9,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 10,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 11,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 12,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 13,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 14,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 15,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 16,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 17,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 18,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 19,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 20,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 21,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 22,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 23,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 0
+    },
+    {
+      "trial": 24,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 25,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 26,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 27,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 28,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 29,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 30,
+      "partial": false,
+      "earlier": 8,
+      "recovered": 8,
+      "dup": 0
+    },
+    {
+      "trial": 1,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 2,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 3,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 4,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 5,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 6,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 7,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 8,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 9,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 10,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 11,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 12,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 13,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 14,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 15,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 16,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 17,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 18,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 19,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 20,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 21,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 22,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 23,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 24,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 25,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 26,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 27,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 28,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 29,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 30,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    }
+  ],
+  "first_burst": {
+    "base": [
+      {
+        "tls": false,
+        "trial": 1,
+        "commits": 9,
+        "ack_reads": [
+          4,
+          4,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 2,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 3,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 4,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          4,
+          4,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 5,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 6,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 1,
+        "commits": 9,
+        "ack_reads": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 2,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 3,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 4,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 5,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 6,
+        "commits": 10,
+        "ack_reads": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "verified": 16
+      }
+    ],
+    "final": [
+      {
+        "tls": false,
+        "trial": 1,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 2,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 3,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 4,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 5,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": false,
+        "trial": 6,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 1,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 2,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 3,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 4,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 5,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      },
+      {
+        "tls": true,
+        "trial": 6,
+        "commits": 1,
+        "ack_reads": [
+          64
+        ],
+        "verified": 16
+      }
+    ]
+  }
+}

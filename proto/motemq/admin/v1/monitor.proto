@@ -1,0 +1,525 @@
+syntax = "proto3";
+package motemq.admin.v1;
+
+service MonitorService {
+  rpc GetOverview(GetOverviewRequest) returns (GetOverviewResponse);
+  rpc ListAlarms(ListAlarmsRequest) returns (ListAlarmsResponse);
+}
+
+message ListAlarmsRequest {
+  string status = 1;
+  string kind = 2;
+  string query = 3;
+  uint32 page = 4;
+}
+message MqttAlarm {
+  uint64 id = 1;
+  string kind = 2;
+  string client_id = 3;
+  uint64 started_ms = 4;
+  uint64 last_ms = 5;
+  uint64 value = 6;
+  uint64 peak = 7;
+  optional uint64 ended_ms = 8;
+  string ended_by = 9;
+  optional uint32 packet_id = 10;
+  string expected = 11;
+}
+message ListAlarmsResponse {
+  repeated MqttAlarm alarms = 1;
+  uint32 active = 2;
+  uint32 history = 3;
+  uint32 total = 4;
+  uint32 page = 5;
+  uint32 page_size = 6;
+  uint32 queue_threshold = 7;
+  uint32 ack_timeout_ms = 8;
+  uint32 quiet_seconds = 9;
+  uint64 sampled_ms = 10;
+  string archive_state = 11;
+}
+
+message GetOverviewRequest {}
+
+message GetOverviewResponse {
+  string version = 1;
+  uint32 mqtt_port = 2;
+  uint32 connections = 3;
+  uint32 subscriptions = 4;
+  uint64 published = 5;
+  uint64 uptime_seconds = 6;
+  uint64 dropped = 7;
+  uint64 delivered = 8;
+  string mqtt_transport = 9;
+  optional uint32 retained_messages = 10;
+  optional uint32 pending_wills = 11;
+  optional uint32 maximum_qos = 12;
+  // Distinct full shared filters across all unexpired sessions.
+  optional uint32 shared_subscriptions = 13;
+  // Online Client IDs with at least one shared subscription.
+  optional uint32 shared_consumers = 14;
+  // Primary listener first. Keep mqtt_port and mqtt_transport for older clients.
+  repeated MqttListener mqtt_listeners = 15;
+  // Node capability. A constrained CONNACK may omit this property.
+  optional uint32 topic_alias_maximum = 16;
+  optional bool subscription_identifiers_available = 17;
+  // Absent follows CONNECT. An explicit zero disables the MQTT idle timeout.
+  optional uint32 server_keep_alive_seconds = 18;
+  optional MqttLimits mqtt_limits = 19;
+  optional uint32 active_alarms = 20;
+  optional MqttStorage mqtt_storage = 21;
+}
+
+message MqttStorage {
+  // Successful session-store batches since open, including checkpoints.
+  uint64 commits = 1;
+  uint64 write_buffer_bytes = 2;
+  uint64 cache_bytes = 3;
+  // Outgoing QoS 1/2 queue and pending PUBRELs in unexpired durable sessions.
+  uint32 pending_deliveries = 4;
+}
+
+// Zero rates are disabled. Counters have the lifetime of one broker process.
+message MqttLimits {
+  uint32 max_connections = 1;
+  uint32 connect_per_second = 2;
+  uint32 publish_per_second = 3;
+  uint32 account_publish_per_second = 4;
+  uint32 auth_failures_per_minute = 5;
+  uint64 rejected_connections = 6;
+  uint64 throttled_connects = 7;
+  uint64 throttled_publishes = 8;
+  uint64 auth_failures = 9;
+  uint64 throttled_auth = 10;
+  // Includes transports still in TLS, WebSocket or MQTT authentication.
+  uint32 occupied_connections = 11;
+}
+
+message MqttListener {
+  string transport = 1;
+  uint32 port = 2;
+  string path = 3;
+  bool mutual_tls = 4;
+  string address = 5;
+}
+
+service AuthService {
+  rpc Login(LoginRequest) returns (Session);
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
+  rpc GetSession(GetSessionRequest) returns (Session);
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message Session {
+  string username = 1;
+  repeated string permissions = 2;
+}
+
+message GetSessionRequest {}
+message LogoutRequest {}
+message LogoutResponse {}
+
+service ClientService {
+  rpc KickClient(KickClientRequest) returns (KickClientResponse);
+  rpc ListClients(ListClientsRequest) returns (ListClientsResponse);
+  rpc GetClient(GetClientRequest) returns (GetClientResponse);
+}
+
+message ListClientsRequest {
+  string query = 1;
+  string status = 2;
+  uint32 page = 3;
+  optional uint32 queue_threshold = 4;
+  optional uint32 ack_timeout_ms = 5;
+}
+message ListClientsResponse {
+  repeated MqttClient clients = 1;
+  uint32 total = 2;
+  uint32 online = 3;
+  uint32 offline = 4;
+  uint32 page = 5;
+  uint32 page_size = 6;
+  uint32 slow = 7;
+  uint32 queue_threshold = 8;
+  uint32 ack_timeout_ms = 9;
+  uint32 backlogged = 10;
+  uint32 overdue = 11;
+}
+message KickClientRequest {
+  string client_id = 1;
+  string connection_id = 2;
+}
+message KickClientResponse {
+  bool requested = 1;
+}
+message GetClientRequest {
+  string client_id = 1;
+}
+message GetClientResponse {
+  optional MqttClient client = 1;
+  repeated MqttSubscription subscriptions = 2;
+}
+
+message MqttClient {
+  string client_id = 1;
+  string username = 2;
+  uint32 session_expiry = 3;
+  optional uint64 expires_at_ms = 4;
+  uint32 subscription_count = 5;
+  uint32 queued = 6;
+  uint32 inflight = 7;
+  uint32 incoming_qos2 = 8;
+  optional MqttConnection connection = 9;
+  bool has_will = 10;
+  string subscription_version = 11;
+  optional DownlinkAck oldest_ack = 12;
+}
+message DownlinkAck {
+  uint32 packet_id = 1;
+  string expected = 2;
+  uint64 elapsed_ms = 3;
+}
+message MqttConnection {
+  string connection_id = 1;
+  string ip = 2;
+  uint32 peer_port = 3;
+  string transport = 4;
+  uint32 port = 5;
+  uint64 connected_at_ms = 6;
+  uint32 keep_alive = 7;
+  uint32 receive_maximum = 8;
+  uint32 max_packet_size = 9;
+  bool clean_start = 10;
+  string authentication = 11;
+  bool mutual_tls = 12;
+  string protocol_version = 13;
+}
+message MqttSubscription {
+  string filter = 1;
+  uint32 qos = 2;
+  bool no_local = 3;
+  bool retain_as_published = 4;
+  optional uint32 identifier = 5;
+}
+
+service SubscriptionService {
+  rpc ListSubscriptions(ListSubscriptionsRequest) returns (ListSubscriptionsResponse);
+  rpc SetSubscription(SetSubscriptionRequest) returns (SubscriptionChangeResponse);
+  rpc RemoveSubscription(RemoveSubscriptionRequest) returns (SubscriptionChangeResponse);
+}
+
+message ListSubscriptionsRequest {
+  string client_id = 1;
+  string filter = 2;
+  string group = 3;
+  optional uint32 qos = 4;
+  uint32 page = 5;
+}
+
+message ListSubscriptionsResponse {
+  repeated SubscriptionEntry subscriptions = 1;
+  uint32 total = 2;
+  uint32 page = 3;
+  uint32 page_size = 4;
+}
+
+message SubscriptionEntry {
+  string client_id = 1;
+  string username = 2;
+  bool online = 3;
+  string subscription_version = 4;
+  string filter = 5;
+  string group = 6;
+  uint32 qos = 7;
+  optional uint32 identifier = 8;
+  bool no_local = 9;
+  bool retain_as_published = 10;
+}
+
+message SetSubscriptionRequest {
+  string client_id = 1;
+  string subscription_version = 2;
+  string filter = 3;
+  optional uint32 qos = 4;
+}
+
+message RemoveSubscriptionRequest {
+  string client_id = 1;
+  string subscription_version = 2;
+  string filter = 3;
+}
+
+message SubscriptionChangeResponse {
+  string result = 1;
+  optional uint32 previous_qos = 2;
+}
+
+service RetainedService {
+  rpc ListRetained(ListRetainedRequest) returns (ListRetainedResponse);
+  rpc GetRetained(GetRetainedRequest) returns (GetRetainedResponse);
+  rpc PublishRetained(PublishRetainedRequest) returns (RetainedChangeResponse);
+  rpc DeleteRetained(DeleteRetainedRequest) returns (RetainedChangeResponse);
+}
+
+message ListRetainedRequest {
+  string query = 1;
+  uint32 page = 2;
+}
+
+message RetainedMessage {
+  string topic = 1;
+  uint32 qos = 2;
+  uint32 size = 3;
+  string source = 4;
+  bool managed = 5;
+  optional uint64 published_at_ms = 6;
+  optional uint64 expires_at_ms = 7;
+  string version = 8;
+}
+
+message ListRetainedResponse {
+  repeated RetainedMessage messages = 1;
+  uint32 total = 2;
+  uint32 page = 3;
+  uint32 page_size = 4;
+  uint32 capacity = 5;
+}
+
+message GetRetainedRequest {
+  string topic = 1;
+}
+
+message GetRetainedResponse {
+  optional RetainedMessage message = 1;
+  bytes payload = 2;
+}
+
+message PublishRetainedRequest {
+  string topic = 1;
+  string expected_version = 2;
+  optional uint32 qos = 3;
+  bytes payload = 4;
+  optional uint32 expiry_seconds = 5;
+}
+
+message DeleteRetainedRequest {
+  string topic = 1;
+  string expected_version = 2;
+}
+
+message RetainedChangeResponse {
+  string result = 1;
+}
+
+service MqttAuthService {
+  rpc SetBan(MqttBanRequest) returns (MqttPolicyChange);
+  rpc SetAcl(MqttAclRequest) returns (MqttPolicyChange);
+  rpc GetPolicy(GetMqttPolicyRequest) returns (MqttPolicy);
+  rpc CreateAccount(MqttCredentialRequest) returns (MqttPolicyChange);
+  rpc ResetPassword(MqttCredentialRequest) returns (MqttPolicyChange);
+  rpc SetAccountEnabled(MqttEnabledRequest) returns (MqttPolicyChange);
+}
+
+message GetMqttPolicyRequest {}
+
+message MqttRule {
+  optional bool allow = 1;
+  string action = 2;
+  string filter = 3;
+}
+
+message MqttAccount {
+  string username = 1;
+  bool enabled = 2;
+  bool local = 3;
+  bool scram = 4;
+  bool certificate_required = 5;
+  uint32 certificate_count = 6;
+  repeated MqttRule rules = 7;
+}
+
+message MqttPolicy {
+  uint64 version = 1;
+  uint64 updated_ms = 2;
+  repeated MqttAccount accounts = 3;
+  repeated string banned = 4;
+}
+
+// Presence of zero/false is significant for initial versions and status changes.
+message MqttCredentialRequest {
+  optional uint64 expected_version = 1;
+  string username = 2;
+  string password = 3;
+  optional bool scram = 4;
+}
+
+message MqttEnabledRequest {
+  optional uint64 expected_version = 1;
+  string username = 2;
+  optional bool enabled = 3;
+}
+
+message MqttAclRequest {
+  optional uint64 expected_version = 1;
+  string username = 2;
+  repeated MqttRule rules = 3;
+  // An omitted list must never remove the current rules by accident.
+  bool clear = 4;
+}
+
+message MqttBanRequest {
+  optional uint64 expected_version = 1;
+  string client_id = 2;
+  optional bool banned = 3;
+}
+
+message MqttPolicyChange {
+  uint64 version = 1;
+  uint64 updated_ms = 2;
+  uint32 removed_filters = 3;
+  uint32 removed_unsent = 4;
+  uint32 disconnects_requested = 5;
+}
+
+// Discovery only. The browser authenticates independently over MQTT.
+service DiagnosticService {
+  rpc GetContext(GetDiagnosticContextRequest) returns (DiagnosticContext);
+}
+
+message GetDiagnosticContextRequest {}
+
+message DiagnosticContext {
+  // Public per-login marker, independent of the session cookie.
+  string workspace_id = 1;
+  repeated MqttListener listeners = 2;
+}
+
+// Per-login tasks. The server derives ownership exclusively from the session cookie.
+service TraceService {
+  rpc ListTraces(TraceQuery) returns (TraceSnapshot);
+  rpc ChangeTrace(TraceChange) returns (TraceSnapshot);
+}
+
+message TraceQuery {
+  string id = 1;
+}
+
+message TraceChange {
+  string action = 1;
+  string id = 2;
+  string name = 3;
+  string kind = 4;
+  string value = 5;
+}
+
+message TraceSnapshot {
+  string workspace_id = 1;
+  repeated TraceTask tasks = 2;
+  string selected_id = 3;
+  repeated TraceEvent events = 4;
+}
+
+message TraceTask {
+  string id = 1;
+  string name = 2;
+  string kind = 3;
+  string value = 4;
+  bool active = 5;
+  uint64 expires_ms = 6;
+  uint64 total = 7;
+}
+
+// Metadata only. Never include message bodies, properties, credentials or raw frames.
+message TraceEvent {
+  uint64 sequence = 1;
+  uint64 time_ms = 2;
+  string category = 3;
+  string operation = 4;
+  string direction = 5;
+  string client_id = 6;
+  string topic = 7;
+  optional uint32 packet_id = 8;
+  optional uint32 qos = 9;
+  optional uint32 reason = 10;
+  string actor = 11;
+  string result = 12;
+  optional uint32 previous_qos = 13;
+}
+
+service RuleService {
+  rpc ListRules(ListRulesRequest) returns (RuleList);
+  rpc ListDeliveries(ListRulesRequest) returns (WebhookHistory);
+  rpc ChangeRule(ChangeRuleRequest) returns (RuleList);
+  rpc TestRule(TestRuleRequest) returns (TestRuleResponse);
+}
+
+message TestRuleRequest {
+  optional RuleDefinition definition = 1;
+  string topic = 2;
+  string payload = 3;
+}
+message TestRuleResponse {
+  string result = 1;
+  string payload = 2;
+}
+
+message ListRulesRequest {}
+message RuleDefinition {
+  bool enabled = 1;
+  string filter = 2;
+  string target = 3;
+  string path = 4;
+  string op = 5;
+  string operand = 6;
+  map<string, string> fields = 7;
+  optional string webhook = 8;
+}
+message ChangeRuleRequest {
+  string action = 1;
+  string name = 2;
+  string expected_version = 3;
+  optional RuleDefinition definition = 4;
+}
+message RuleEntry {
+  string name = 1;
+  string version = 2;
+  optional RuleDefinition definition = 3;
+  uint64 forwarded = 4;
+  uint64 blocked = 5;
+  uint64 errors = 6;
+  uint64 rejected = 7;
+  bool unavailable = 8;
+}
+message RuleList {
+  repeated RuleEntry rules = 1;
+  string result = 2;
+  repeated WebhookTarget targets = 3;
+}
+
+message WebhookTarget {
+  string name = 1;
+  string filter = 2;
+}
+
+message WebhookHistory {
+  repeated WebhookDelivery deliveries = 1;
+}
+
+message WebhookDelivery {
+  string id = 1;
+  string rule = 2;
+  string webhook = 3;
+  string topic = 4;
+  string status = 5;
+  uint32 attempts = 6;
+  uint32 http_status = 7;
+  string reason = 8;
+  uint64 created_at_ms = 9;
+  uint64 updated_at_ms = 10;
+  uint64 next_at_ms = 11;
+  repeated string attempt_results = 12;
+}

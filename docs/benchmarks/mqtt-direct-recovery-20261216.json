@@ -1,0 +1,539 @@
+{
+  "hold_first": {
+    "active_seconds": 93.560545,
+    "connections": 1033,
+    "deliveries_per_second": 1772.2,
+    "dropped": 0,
+    "durable": true,
+    "finished_rss_kib": 33936,
+    "finished_storage": {
+      "cacheBytes": 2322,
+      "commits": 21530,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 46537
+    },
+    "held_rounds": 9,
+    "max_rss_kib": 34336,
+    "messages_per_round": 2047,
+    "min_rss_kib": 22080,
+    "occupied_after": 0,
+    "payload_bytes": 512,
+    "published": 18423,
+    "publishes_per_second": 196.9,
+    "ready_rss_kib": 22080,
+    "ready_storage": {
+      "cacheBytes": 2322,
+      "commits": 46,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 219346
+    },
+    "reconnects": 3,
+    "rounds": 9,
+    "samples": [
+      {
+        "cycles": 0,
+        "elapsed": 16.038,
+        "publish_ack_ms": {
+          "p50": 106.124,
+          "p95": 168.565,
+          "p99": 188.867
+        },
+        "published": 2047,
+        "rss_kib": 29808,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 2438,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 2783322
+        },
+        "window_ms": {
+          "p50": 121.226,
+          "p95": 207.115,
+          "p99": 228.149
+        },
+        "written_bytes": 47034368
+      },
+      {
+        "cycles": 1,
+        "elapsed": 57.645,
+        "publish_ack_ms": {
+          "p50": 70.797,
+          "p95": 132.318,
+          "p99": 170.763
+        },
+        "published": 8188,
+        "rss_kib": 32032,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 9562,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 1670970
+        },
+        "window_ms": {
+          "p50": 82.969,
+          "p95": 153.088,
+          "p99": 421.015
+        },
+        "written_bytes": 189046784
+      },
+      {
+        "cycles": 3,
+        "elapsed": 94.327,
+        "publish_ack_ms": {
+          "p50": 74.442,
+          "p95": 125.354,
+          "p99": 138.641
+        },
+        "published": 18423,
+        "rss_kib": 33936,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 21530,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 46537
+        },
+        "window_ms": {
+          "p50": 87.714,
+          "p95": 139.884,
+          "p99": 150.691
+        },
+        "written_bytes": 427577344
+      }
+    ],
+    "seconds": 94.327,
+    "subscribers": 8,
+    "verified": 165807,
+    "window": 16,
+    "worker_max": 18,
+    "worker_min": 9,
+    "workers": 1024,
+    "written_bytes": 427577344,
+    "written_per_payload_byte": 5.037
+  },
+  "burst_recovery": [
+    {
+      "cycle": 1,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 2,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 3,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 4,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 5,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 6,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 7,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 8,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 9,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 10,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 11,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 12,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 13,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 14,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 15,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 16,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 17,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 18,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 19,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    },
+    {
+      "cycle": 20,
+      "pending": 16,
+      "dup": 4,
+      "fresh": 12
+    }
+  ],
+  "kill_after_publisher_ack": [
+    {
+      "cycle": 1,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 2,
+      "prior_replayed": true,
+      "second_dup": false
+    },
+    {
+      "cycle": 3,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 4,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 5,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 6,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 7,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 8,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 9,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 10,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 11,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 12,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 13,
+      "prior_replayed": false,
+      "second_dup": false
+    },
+    {
+      "cycle": 14,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 15,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 16,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 17,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 18,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 19,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 20,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 21,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 22,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 23,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 24,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 25,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 26,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 27,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 28,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 29,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 30,
+      "prior_replayed": false,
+      "second_dup": true
+    }
+  ],
+  "wait_for_previous_pingresp": [
+    {
+      "cycle": 1,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 2,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 3,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 4,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 5,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 6,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 7,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 8,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 9,
+      "prior_replayed": false,
+      "second_dup": false
+    },
+    {
+      "cycle": 10,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 11,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 12,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 13,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 14,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 15,
+      "prior_replayed": false,
+      "second_dup": false
+    },
+    {
+      "cycle": 16,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 17,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 18,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 19,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 20,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 21,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 22,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 23,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 24,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 25,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 26,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 27,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 28,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 29,
+      "prior_replayed": false,
+      "second_dup": true
+    },
+    {
+      "cycle": 30,
+      "prior_replayed": false,
+      "second_dup": false
+    }
+  ]
+}

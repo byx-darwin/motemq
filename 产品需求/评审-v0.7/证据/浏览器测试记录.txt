@@ -1,0 +1,40 @@
+2026-12-15 · Chrome · 离线模拟
+
+20 named links aligned with page titles
+subscription replacement QoS 1 -> 0 verified, stable count
+reload resets test data
+
+OK 6 menu groups / 20 routes
+OK trends, node drilldown, subscribe, validation, topic lookup, unsubscribe, trace, kick
+OK blocked, disabled ban, connect, subscribe, publish, ack, feedback, deny, log trace, disconnect
+OK rules, connection dependencies, settings, filter and pagination, quick search, help, protocol gateway
+width scan [] network [] errors []
+OK 15 legacy links show MQTT only
+
+R01 PASS | partial overlap, revoke existing, restore, edit, toggle, delete, target ACL on management actions
+R02/R03 PASS | local handover guide, fixed nav, switch operator, protect current, disable and restore demo user
+R04 PASS | operator / target / QoS before and after distinct from SUBACK and UNSUBACK
+R05 PASS | trailing-space topic and filter, leading newline, UTF-8, markup, 0-byte message
+R06/R07 UI scope PASS | session and TCP guidance only, no backend test
+R08/R09 PASS | filter lookup, read-only SSL & WS rows; no HTTP requests or script errors
+
+┌─────────┬────────────────┬──────────────────────┬──────────────────────┬─────────┐
+│ (index) │ 0              │ 1                    │ 2                    │ 3       │
+├─────────┼────────────────┼──────────────────────┼──────────────────────┼─────────┤
+│ 0       │ '导航'         │ 'rgb(255, 255, 255)' │ 'rgb(39, 95, 214)'   │ '5.68'  │
+│ 1       │ '次级导航'     │ 'rgb(200, 211, 230)' │ 'rgb(23, 37, 61)'    │ '10.17' │
+│ 2       │ '模拟标识'     │ 'rgb(200, 211, 230)' │ 'rgb(23, 37, 61)'    │ '10.17' │
+│ 3       │ '页签'         │ 'rgb(23, 79, 191)'   │ 'rgb(255, 255, 255)' │ '7.22'  │
+│ 4       │ '面板辅助文字' │ 'rgb(80, 97, 123)'   │ 'rgb(243, 246, 252)' │ '5.81'  │
+│ 5       │ '主文字'       │ 'rgb(22, 37, 61)'    │ 'rgb(255, 255, 255)' │ '15.37' │
+│ 6       │ '链接'         │ 'rgb(23, 79, 191)'   │ 'rgb(243, 246, 252)' │ '6.67'  │
+│ 7       │ '在线'         │ 'rgb(8, 114, 83)'    │ 'rgb(255, 255, 255)' │ '5.93'  │
+│ 8       │ '离线'         │ 'rgb(95, 109, 129)'  │ 'rgb(255, 255, 255)' │ '5.26'  │
+│ 9       │ '危险操作'     │ 'rgb(183, 42, 59)'   │ 'rgb(255, 255, 255)' │ '6.16'  │
+│ 10      │ '占位符'       │ 'rgb(93, 109, 132)'  │ 'rgb(255, 255, 255)' │ '5.27'  │
+│ 11      │ '主要操作'     │ 'rgb(255, 255, 255)' │ 'rgb(34, 91, 211)'   │ '5.99'  │
+│ 12      │ '主按钮悬停'   │ 'rgb(255, 255, 255)' │ 'rgb(25, 71, 171)'   │ '8.30'  │
+│ 13      │ '次按钮悬停'   │ 'rgb(23, 79, 191)'   │ 'rgb(234, 241, 255)' │ '6.37'  │
+│ 14      │ '未连接按钮'   │ 'rgb(88, 105, 130)'  │ 'rgb(238, 242, 247)' │ '4.97'  │
+│ 15      │ '提示'         │ 'rgb(50, 77, 120)'   │ 'rgb(238, 244, 253)' │ '7.69'  │
+└─────────┴────────────────┴──────────────────────┴──────────────────────┴─────────┘

@@ -1,0 +1,216 @@
+{
+  "说明": "Chrome 离线原型观察。订阅授权变化、空格输入及追踪等场景分别运行。所有报文均为页面模拟。下方输入字符串采用 JSON 表示，双引号内的空格是输入的一部分。",
+  "主题与正文输入": {
+    "订阅": "test/one",
+    "发布": "test/one ",
+    "正文": "  ping  "
+  },
+  "浏览器观察": {
+    "initial": [
+      "PUBLISH ↓",
+      "PUBACK",
+      "PUBLISH ↑",
+      "SUBACK",
+      "CONNACK"
+    ],
+    "acl": [
+      [
+        "拒绝",
+        "订阅",
+        "test/#",
+        "已启用",
+        "编辑停用删除"
+      ],
+      [
+        "允许",
+        "发布和订阅",
+        "test/#",
+        "已启用",
+        "编辑停用删除"
+      ],
+      [
+        "拒绝",
+        "发布和订阅",
+        "#",
+        "已启用",
+        "编辑停用删除"
+      ]
+    ],
+    "change": [
+      [
+        "9",
+        "PUBLISH ↓",
+        "dashboard-test",
+        "test/hello",
+        "{\"temperature\":23.6}"
+      ],
+      [
+        "8",
+        "PUBACK",
+        "dashboard-test",
+        "test/hello",
+        "发布已接收"
+      ],
+      [
+        "7",
+        "PUBLISH ↑",
+        "dashboard-test",
+        "test/hello",
+        "{\"temperature\":23.6}"
+      ],
+      [
+        "6",
+        "SUBACK",
+        "dashboard-test",
+        "test/+",
+        "客户端授权拒绝此订阅"
+      ]
+    ],
+    "roundtrip": [
+      [
+        "5",
+        "PUBLISH ↓",
+        "dashboard-test",
+        "test/one",
+        "ping"
+      ],
+      [
+        "4",
+        "PUBACK",
+        "dashboard-test",
+        "test/one",
+        "发布已接收"
+      ],
+      [
+        "3",
+        "PUBLISH ↑",
+        "dashboard-test",
+        "test/one",
+        "ping"
+      ],
+      [
+        "2",
+        "SUBACK",
+        "dashboard-test",
+        "test/one",
+        "QoS 1"
+      ],
+      [
+        "1",
+        "CONNACK",
+        "dashboard-test",
+        "—",
+        "成功 · 新会话"
+      ]
+    ],
+    "canPublishEmpty": false,
+    "trace": "序号\t事件\t客户端 ID\t主题\t内容\n2\tUNSUBACK\tGW-01\ttest/ui\t—\n1\tSUBACK\tGW-01\ttest/ui\tQoS 1",
+    "listeners": [
+      [
+        "tcp:default",
+        "TCP",
+        "1883",
+        "已启用",
+        "编辑停用删除"
+      ],
+      [
+        "ssl:default",
+        "SSL",
+        "8883",
+        "未开放",
+        "查看删除"
+      ],
+      [
+        "ws:default",
+        "WS",
+        "8083",
+        "未开放",
+        "查看删除"
+      ]
+    ],
+    "listenersAfter": [
+      [
+        "tcp:default",
+        "TCP",
+        "1883",
+        "已启用",
+        "编辑停用删除"
+      ],
+      [
+        "ssl:default",
+        "SSL",
+        "8883",
+        "未开放",
+        "查看删除"
+      ]
+    ],
+    "exactTopic": [
+      [
+        "没有匹配的记录"
+      ]
+    ],
+    "byFilter": [
+      [
+        "lab/+/data",
+        "2",
+        "mqtt@10.0.1.21",
+        "查看订阅"
+      ]
+    ],
+    "emptyThenSubmit": true,
+    "filter": [
+      "10.0",
+      "在线",
+      "2 / 2"
+    ],
+    "users": [
+      [
+        "admin",
+        "实例管理员",
+        "已启用",
+        "当前用户"
+      ],
+      [
+        "monitor",
+        "监控值守",
+        "已启用",
+        "编辑停用删除"
+      ]
+    ],
+    "mobileLoginControls": "用户\n模拟",
+    "mobileMenu": [
+      "MQTT 控制台",
+      "监控",
+      "集群概览客户端订阅管理保留消息",
+      "访问控制",
+      "客户端认证客户端授权黑名单",
+      "集成",
+      "Webhooks规则连接器",
+      "管理",
+      "集群配置",
+      "MQTT 配置监听器日志",
+      "插件扩展",
+      "网关ExHooks插件",
+      "诊断工具",
+      "WebSocket 客户端日志追踪",
+      "系统设置",
+      "用户API 密钥",
+      "使用帮助",
+      "显示设置",
+      "快速查找"
+    ],
+    "network": [],
+    "errors": []
+  },
+  "页面回归": [
+    "OK 6 menu groups / 20 routes",
+    "OK trends, node drilldown, subscribe, validation, topic lookup, unsubscribe, trace, kick",
+    "OK blocked, disabled ban, connect, subscribe, publish, ack, feedback, deny, log trace, disconnect",
+    "OK rules, connection dependencies, settings, filter and pagination, quick search, help, protocol gateway",
+    "width scan [] network [] errors []",
+    "OK 15 legacy links show MQTT only",
+    "20 named links aligned with page titles",
+    "subscription replacement QoS 1 -> 0 verified, stable count",
+    "reload resets test data"
+  ]
+}

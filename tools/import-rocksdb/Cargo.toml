@@ -1,0 +1,30 @@
+# Keep the legacy C++ toolchain out of the broker and the main workspace.
+[workspace]
+resolver = "3"
+
+[package]
+name = "motemq-import-rocksdb"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.0"
+publish = false
+
+[dependencies]
+anyhow = "1"
+mqtt-router = { path = "../../crates/mqtt-router", features = ["rocksdb-import"] }
+mqtt-storage = { path = "../../crates/mqtt-storage" }
+rocksdb = { version = "=0.25.0", default-features = false, features = ["bindgen-runtime", "lz4"] }
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MQTT 控制台</title>
+<style>html,body{margin:0;background:#17253d}</style>
+</head>
+<body>
+<div id="mqttApp"></div>
+<template id="brokerUI"><style>
+:host{
+ --primary:#225bd3;--primary-hover:#1947ab;--p:#174fbf;--accent:#2a63db;--pale:#eaf1ff;--current:#ffffff;--current-bg:#275fd6;--rate-in:#316ee0;--rate-out:#c56714;--focus:#1f57cc;--online:#087253;--offline:#5f6d81;--danger:#b72a3b;--confirm-danger:#bc2c3d;--night:#17253d;--ink:#16253d;--sub:#50617b;--field:#8592a8;--edge:#dce3ef;--cool:#f3f6fc;--radius:14px;
+ --nav-focus:#aacbff;--nav-text:#c8d3e6;--nav-hover:#273954;--nav-tool:#384e6d;--nav-brand:#86b6ff;--nav-key:#485d7b;--simulation:#f7b95d;--positive:#0a8a62;--quiet:#7c879a;--disabled:#eef2f7;--disabled-text:#586982;--disabled-edge:#d1dae8;--danger-tint:#fff1ef;--danger-hover:#992433;--warning:#86470c;--warning-tint:#fff6e8;--hint-ink:#324d78;--hint-bg:#eef4fd;--head-bg:#eff3fa;--head-text:#394a66;--row-hover:#f4f8ff;--drop:#c33748;--connections:#5561c6;--topics:#19758f;--subscriptions:#3c62b0;--node-hover:#d7e4fd;--node-badge:#244e9a;--node-bg:#e2ebfc;--scrim:#081e3666;
+ display:block;background:var(--night);color:var(--ink);font:14px/1.55 "Helvetica Neue","PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;accent-color:var(--p)}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#a5b2c4 transparent}::selection{background:#cddfff;color:#112342}
+h1,h2,h3,p,dl,dd{margin:0}h1{font-size:21px}h2{font-size:18px}h3{font-size:15px;font-weight:600}svg{display:block;flex-shrink:0}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:6px;border:1px solid var(--field);background:white;min-height:36px;padding:6px 13px}
+button{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap;transition:background .14s}
+input,select,textarea{min-width:0;max-width:100%;caret-color:var(--p);line-height:1.5}
+input::placeholder,textarea::placeholder{color:#5d6d84;opacity:1}input[type=checkbox]{min-height:auto}
+select{appearance:none;cursor:pointer;padding-right:36px;background-image:linear-gradient(45deg,transparent 49%,#59677a 50% 64%,transparent 65%),linear-gradient(135deg,transparent 36%,#59677a 37% 51%,transparent 52%);background-size:6px 7px;background-position:right 18px center,right 12px center;background-repeat:no-repeat}
+button:hover,input:hover,select:hover,textarea:hover{border-color:var(--accent)}button:hover{color:var(--p);background:var(--pale)}button:disabled{cursor:default;background:#eef1f6;color:#606b7e;border-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+aside button:focus-visible,header button:focus-visible{outline-color:var(--nav-focus)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--focus)}
+button:disabled{opacity:1}
+.account-name{max-width:14ch;text-overflow:ellipsis;overflow:hidden}
+.wire{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.step{display:grid;gap:6px}.step p{color:var(--sub)}
+a{color:var(--p);text-decoration:none}a:hover{text-decoration:underline}
+[hidden]{display:none!important}.row,.between,.tool,.bar,.tabs,.group,.brand,header,.topRight,.node-title,.lab,.status,.title-line{display:flex;align-items:center;gap:12px}.between,.bar,.node-title,header,.title-line{justify-content:space-between}.bar,.tool,.between{flex-wrap:wrap}.gap{display:grid;gap:20px}.row{flex-wrap:wrap}.muted,small,.lab,dt{color:var(--sub)}small{font-size:13px}.action,.plain,.icon{border:0;background:transparent;color:var(--p);padding:3px;min-height:30px}.icon{min-width:32px;color:var(--sub)}.plain{color:inherit}.primary{background:var(--primary);border-color:var(--primary);color:white}.primary:hover{background:var(--primary-hover);color:white}.danger{color:var(--danger)}.danger:hover{background:var(--danger-tint);color:var(--danger-hover)}.primary.danger{background:var(--confirm-danger);border-color:var(--confirm-danger);color:white}.primary.danger:hover{background:var(--danger-hover)}
+.primary:disabled,.primary:disabled:hover{color:var(--disabled-text);background:var(--disabled);border-color:var(--disabled-edge)}
+.topRight .quick:hover{background:var(--nav-tool)}
+.tabs button:focus-visible{outline-offset:-3px}
+.wrap{--side:200px;min-height:100dvh}.wrap.mini{--side:80px}
+aside{width:var(--side);position:fixed;inset:0 auto 0 0;background:var(--night);display:flex;flex-direction:column;padding:0 12px;color:#ecf2fa;z-index:4}
+.brand{flex:none;height:68px;font-size:18px;font-weight:650;padding:0 11px;letter-spacing:.01em;white-space:nowrap}.brand svg{color:var(--nav-brand);width:30px;height:30px}
+nav{overflow:auto;flex:1;scrollbar-color:#435363 transparent;margin:6px -4px;padding:0 4px}
+aside button,.topRight button,header>.title-line button{color:inherit;background:none;border:none}
+aside button{justify-content:start;width:100%;min-height:45px;padding:9px 14px;gap:12px;color:var(--nav-text);margin:2px 0}
+aside button:hover,aside button.current,header button:hover{background:var(--nav-hover);color:white}
+.group{font-size:15px;font-weight:550;min-height:50px}.group>svg:last-child{width:15px;margin-left:auto;transition:transform .2s}.group[aria-expanded=true] svg:last-child{transform:rotate(180deg)}.submenu{padding:1px 0 9px}.submenu button{padding-left:44px;min-height:39px}
+.submenu button[aria-current]{color:var(--current);background:var(--current-bg);font-weight:600}.subgroup{font-size:12px;color:var(--nav-text);padding:8px 0 4px 32px}
+aside .fold{border-top:1px solid var(--nav-tool);border-radius:0;color:var(--nav-text);font-size:13px;margin:0;min-height:56px}
+.desk{margin-left:var(--side);padding:68px 10px 10px 0}
+header{color:white;height:68px;position:fixed;left:var(--side);right:0;top:0;background:var(--night);z-index:3;padding:0 30px 0 20px}
+.topRight{gap:13px}.topRight button{min-width:32px;padding:4px}
+.topRight .quick{background:var(--nav-hover);color:var(--nav-text);padding:6px 11px;min-width:clamp(185px,20vw,328px);justify-content:flex-start}
+kbd{line-height:1.6;font-family:inherit;font-size:12px;margin-left:auto;border-radius:4px;background:var(--nav-key);color:white;padding:0 6px}.avatar{color:white;background:var(--primary);display:inline-grid;place-items:center;border-radius:50%;font-size:13px;width:24px;height:24px}
+.demo{font-size:12px;color:var(--nav-text);white-space:nowrap;display:flex;align-items:center;gap:7px}.demo span{margin-left:-7px}.demo:before,.status:before{content:"";width:7px;height:7px;border-radius:100%;background:var(--simulation);flex:none}
+main{background:white;min-height:calc(100dvh - 78px);padding:25px 26px 34px;border-radius:9px;outline:0}
+.tabs{border-bottom:1px solid var(--edge);gap:12px;margin:-9px 0 26px;overflow:auto}.tabs button{min-height:44px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 15px}.tabs button[aria-current]{color:var(--p);border-bottom-color:var(--accent);font-weight:600}
+.mobile{display:none}
+@media(min-width:901px){
+ .mini .brand,.mini .group,.mini .fold{justify-content:center;padding:0}.mini aside:not(.peek) .caption,.mini aside:not(.peek) .group svg:last-child,.mini aside:not(.peek) .submenu{display:none}
+ .mini aside.peek{width:208px;box-shadow:8px 8px 32px #00000026}.mini aside.peek .group,.mini aside.peek .brand,.mini aside.peek .fold{padding:0 12px;justify-content:start}
+}
+.overview{display:grid;grid-template-columns:8fr 10fr 6fr;gap:16px;grid-template-areas:"rate pairs tail"}.card{border:1px solid var(--edge);border-radius:var(--radius);background:white;min-width:0}
+.rates{grid-area:rate;padding:20px 24px;display:grid;gap:22px;align-content:center}.bars{display:block;width:100%;height:39px;margin-top:12px}.pairs,.tail{display:grid;gap:16px;min-width:0}.pairs{grid-area:pairs}.tail{grid-area:tail}
+.counts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:14px 16px}
+.stat{color:var(--ink);align-items:flex-start;flex-direction:column;gap:3px;text-align:left;border:0;min-height:78px;padding:4px 13px;white-space:normal}.stat b{font-size:25px;line-height:1.25}.stat .off{font-size:15px;color:var(--sub);line-height:31px;font-weight:500}
+.lab{gap:9px;font-size:15px}.lab svg{color:var(--accent)}.stat:has(.off) svg{color:var(--offline)}.rates b{font-weight:550;color:var(--ink)}
+.node{margin:24px 0 28px;background:var(--cool);border-radius:9px;display:grid;grid-template-columns:44% 56%;min-height:260px}
+.orbit{position:relative;display:grid;place-items:center;min-height:248px;padding:15px 0}.orbit button{border:0;background:transparent;border-radius:50%;padding:0}.orbit button:hover{background:#e7eefb}.orbit button:hover svg>circle:first-child{fill:var(--node-hover)}.orbit .count{position:absolute;left:16px;top:14px;background:var(--node-bg);padding:4px 10px;border-radius:5px;font-size:13px;color:var(--node-badge);display:flex;align-items:center;gap:6px}.count svg{width:14px;height:14px}
+.nodeinfo{padding:20px 28px 20px 2px;align-self:center}.node-title{margin-bottom:16px}.node-title h3{font-size:16px}.props{display:grid;grid-template-columns:1.08fr 1fr;gap:14px 20px;font-size:14px}.props>div{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.props dt{min-width:72px}.props dd{overflow-wrap:anywhere}.meter{height:12px;width:74px;border-radius:2px;background:#d6e1f5;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:10px}.meter i{display:block;background:#346bdb;height:100%}
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}.plot{padding:14px 20px}.graph{display:block;width:100%;height:auto;max-height:235px;margin-top:6px}#range{min-width:210px}.status{display:inline-flex;color:var(--online);gap:7px;white-space:nowrap}.status.off{color:var(--offline)}.status.off:before{background:var(--quiet)}.status.warn{color:var(--warning)}.status.warn:before{background:var(--rate-out)}.status:before{background:var(--positive)}
+footer{font-size:13px;color:var(--sub);margin-top:28px}
+
+.tablebox{max-width:100%;min-width:0;overflow:auto}.tablebox small{display:inline-block;max-width:34ch;white-space:normal;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{border-bottom:1px solid var(--edge);padding:13px 14px;white-space:nowrap}td{height:58px}th{background:var(--head-bg);color:var(--head-text);font-weight:550}td.long{white-space:normal;overflow-wrap:anywhere;min-width:170px;max-width:360px}
+td button+button{margin-left:12px}tbody tr:hover{background:var(--row-hover)}.empty{text-align:center;padding:45px 18px;color:var(--sub);white-space:normal}.hint{background:var(--hint-bg);color:var(--hint-ink);padding:14px 17px;border-radius:6px;line-height:1.7}.caution{background:var(--warning-tint);color:var(--warning)}
+.bar{margin-bottom:20px}.bar+.muted.bar{margin-top:-6px}.tool input{width:224px}form{margin:0}.pane{margin-top:22px}.fields{display:grid;gap:17px}.fields label{display:grid;gap:6px;min-width:0}.fields input,.fields textarea,.fields select{width:100%}#wsid{width:17ch;max-width:100%}.fields textarea{resize:vertical;min-height:92px}.cols>.gap{align-content:start}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.box{padding:22px}.narrow{max-width:680px}.wide{grid-column:1/-1}.line{border-top:1px solid var(--edge);padding-top:18px}
+dialog{padding:0;border:none;width:min(540px,calc(100vw - 28px));border-radius:12px;color:var(--ink);max-width:94vw;max-height:90dvh;box-shadow:0 24px 74px #00000038}dialog::backdrop{background:var(--scrim)}dialog.big{width:min(840px,94vw)}.modalHead,.modalBody,.modalFoot{padding:17px 23px}.modalHead{border-bottom:1px solid var(--edge)}.modalBody{padding-block:21px;overflow-wrap:anywhere}.modalFoot{display:flex;gap:12px;justify-content:flex-end;border-top:1px solid var(--edge)}.modalBody .graph{max-height:440px}
+.error{color:var(--danger);font-size:14px}.error:empty{display:none}.finder{margin-top:13px;max-height:50dvh;overflow:auto}.finder button{width:100%;padding:10px;justify-content:space-between;border:0;margin:2px 0}
+.snack:not(:empty){position:fixed;bottom:26px;left:50%;transform:translateX(-50%);color:#fff;background:var(--night);padding:10px 19px;min-width:200px;text-align:center;border-radius:8px;z-index:12;box-shadow:0 7px 16px #00000018}
+@media(max-width:1270px){.props{gap:12px;font-size:13px}.props>div{gap:5px 8px}.props dt{min-width:0}.node{grid-template-columns:38% 62%}.lab{font-size:14px}.counts{padding:12px 8px}.stat{padding-left:10px}.topRight{gap:9px}.plot{padding:12px}.rates{padding:15px}.plots{gap:16px}}
+@media(max-width:1100px){.node{grid-template-columns:32% 68%}.orbit button svg{width:183px}.nodeinfo{padding-right:15px}.props>div{display:grid}.props{gap:10px}.topRight .quick{min-width:34px}.quick span,kbd,.account-name{display:none}.overview{grid-template-columns:1fr 1.22fr .64fr;gap:10px}.tail,.pairs{gap:10px}.stat{padding:3px 6px}.lab{gap:6px}.rates .lab{flex-wrap:wrap;gap:2px 8px}.rates{gap:12px}.desk main{padding:20px 17px}.tool input{max-width:100%}.plot{padding:10px}}
+@media(max-width:900px){aside,aside .fold,.demo{display:none}.mobile{display:inline-flex}.desk{margin-left:0;padding:60px 6px 6px}header{left:0;height:60px;padding:0 14px 0 9px}main{min-height:calc(100dvh - 66px)}header h1{font-size:18px}.title-line{gap:6px}.cols{grid-template-columns:1fr}.mobileNav button{width:100%;justify-content:flex-start;border:none;padding-left:20px}.mobileNav h3{margin:10px 0}.mobileNav{max-height:65vh;overflow:auto}.mobileNav button[aria-current]{color:var(--p);background:var(--pale)}.mobileNav .subgroup{color:var(--sub)}.mobileNav .group{font-size:16px;padding-inline:5px}.mobileNav .group>svg:last-child{display:none}.mobileNav .submenu button{padding-left:36px}.plots{gap:10px}}
+@media(max-width:740px){.overview{grid-template-columns:1fr 1fr;grid-template-areas:"rate rate" "pairs pairs" "tail tail"}.rates,.tail{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:4px 12px;min-height:62px}.stat b{font-size:21px}.counts{padding:9px}.node{grid-template-columns:1fr;margin:17px 0}.nodeinfo{padding:0 20px 22px}.orbit{min-height:0}.orbit button svg{height:166px;width:166px}.plots{grid-template-columns:1fr;gap:15px}.plot{padding:14px 18px}.tabs{gap:4px;margin-bottom:18px}.tabs button{padding-inline:12px}.graph{max-height:245px}.bar,.tool,.row{gap:9px}.tool input{width:100%;flex:auto}.topRight .aux{display:none}.props{grid-template-columns:1fr 1fr}.props>div{display:grid}.topRight{gap:4px}.node-title{margin-bottom:10px}.box{padding:16px}.desk main{padding:18px 12px 26px}.title-line h1{max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.modalBody,.modalHead,.modalFoot{padding:15px}.stat .off{font-size:14px;line-height:26px}.tabs button{flex-shrink:0}.bars{margin-top:6px}}
+@media(max-width:480px){.topRight .account{display:none}.rates .lab{display:grid}.stat{padding:4px 6px}.props{gap:13px 8px}.lab{font-size:13px}.props>div{min-width:0;grid-template-columns:minmax(0,1fr)}.nodeinfo{padding-inline:14px}#range{min-width:155px}.tabs button{padding-inline:8px}.fields,.gap{gap:14px}.rates{padding:13px}.node-title h3{font-size:15px}.mobileNav .group{min-height:40px}.topRight .quick{background:transparent;color:white;padding:4px}.plot{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+.fields .qos{display:flex;align-items:center;gap:10px}.qos select{width:auto}
+@media(max-width:740px){
+ .title-line h1{max-width:none;font-size:16px}
+ .tablebox:has(th:nth-child(3):last-child) td,.tablebox:has(th:nth-child(3):last-child) th{padding:11px 7px;font-size:13px}
+ .tablebox:has(th:nth-child(3):last-child) .long{min-width:68px;overflow-wrap:anywhere;max-width:42vw}
+ .tablebox:has(th:nth-child(3):last-child) td:last-child,.tablebox:has(th:nth-child(3):last-child) th:last-child{text-align:right}
+ .tablebox:has(th:nth-child(3):last-child) td:first-child{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:900px){
+ .topRight .demo{display:flex;gap:4px;font-size:12px}
+ .topRight .demo span{display:none}
+}
+@media(max-width:540px){
+ header{padding:0 10px 0 6px}.title-line{gap:2px}
+ .title-line h1{font-size:16px;white-space:normal;line-height:1.2}
+}
+@media(max-width:372px){
+ .topRight .demo:before{display:none}
+ .title-line h1{font-size:14px}
+}
+
+
+.events{min-width:0}
+.events td:nth-child(3){max-width:28ch}
+.events td:nth-child(2) small{white-space:normal;vertical-align:top;min-width:13ch}
+@media(max-width:740px){
+ .events table,.events tbody{display:block}
+ .events thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .events tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:5px 10px;padding:13px 0;border-bottom:1px solid var(--edge)}
+ .events td,.events td.long{grid-column:1/-1;display:flex;align-items:baseline;gap:9px;min-width:0;max-width:none;height:auto;padding:0;border:0;white-space:normal;overflow-wrap:anywhere}
+ .events td:first-child:not(.empty){grid-column:1;color:var(--sub);font-size:13px}
+ .events td:nth-child(2){grid-column:2;font-weight:600;flex-wrap:wrap;justify-content:space-between}
+ .events td:nth-child(2) small{white-space:normal;font-weight:400}
+ .events br{display:none}
+ .events td:nth-child(n+3){font-size:13px}
+ .events td:nth-child(n+3):before{flex:0 0 4.6em;color:var(--sub)}
+ .events td:nth-child(3):before{content:"客户端 ID"}
+ .events td:nth-child(4):before{content:"主题"}
+ .events td:nth-child(5):before{content:"内容"}
+ .events td:nth-child(5) small{margin-left:auto;flex:none}
+ .events td.empty{padding:18px 0}
+}
+</style>
+<div class="wrap" id="frame">
+<aside aria-label="MQTT 主导航"></aside><div class="desk"><header></header><main tabindex="-1"></main></div>
+</div>
+<dialog aria-labelledby="modalTitle"></dialog><div class="snack" role="status"></div>
+</template>
+<script>
+(()=>{
+'use strict'
+const icons={"Boxes":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-boxes\" aria-hidden=\"true\"><path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z\"></path><path d=\"m7 16.5-4.74-2.85\"></path><path d=\"m7 16.5 5-3\"></path><path d=\"M7 16.5v5.17\"></path><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z\"></path><path d=\"m17 16.5-5-3\"></path><path d=\"m17 16.5 4.74-2.85\"></path><path d=\"M17 16.5v5.17\"></path><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z\"></path><path d=\"M12 8 7.26 5.15\"></path><path d=\"m12 8 4.74-2.85\"></path><path d=\"M12 13.5V8\"></path></svg>","LayoutDashboard":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layout-dashboard\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"></rect><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"></rect></svg>","PanelLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-panel-left lucide-sidebar\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M9 3v18\"></path></svg>","Menu":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>","ChevronRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg>","ChevronDown":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>","ChevronLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-left\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"></path></svg>","Cog":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cog\" aria-hidden=\"true\"><path d=\"M11 10.27 7 3.34\"></path><path d=\"m11 13.73-4 6.93\"></path><path d=\"M12 22v-2\"></path><path d=\"M12 2v2\"></path><path d=\"M14 12h8\"></path><path d=\"m17 20.66-1-1.73\"></path><path d=\"m17 3.34-1 1.73\"></path><path d=\"M2 12h2\"></path><path d=\"m20.66 17-1.73-1\"></path><path d=\"m20.66 7-1.73 1\"></path><path d=\"m3.34 17 1.73-1\"></path><path d=\"m3.34 7 1.73 1\"></path><circle cx=\"12\" cy=\"12\" r=\"2\"></circle><circle cx=\"12\" cy=\"12\" r=\"8\"></circle></svg>","Plus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","Waypoints":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-waypoints\" aria-hidden=\"true\"><path d=\"m10.586 5.414-5.172 5.172\"></path><path d=\"m18.586 13.414-5.172 5.172\"></path><path d=\"M6 12h12\"></path><circle cx=\"12\" cy=\"20\" r=\"2\"></circle><circle cx=\"12\" cy=\"4\" r=\"2\"></circle><circle cx=\"20\" cy=\"12\" r=\"2\"></circle><circle cx=\"4\" cy=\"12\" r=\"2\"></circle></svg>","Gauge":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-gauge\" aria-hidden=\"true\"><path d=\"m12 14 4-4\"></path><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"></path></svg>","ShieldCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-shield-check\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>","RefreshCw":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg>","ArrowRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>","ArrowUpRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg>","CircleHelp":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"></path><path d=\"M12 17h.01\"></path></svg>","X":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>","Search":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>","ArrowLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-left\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>","Layers3":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layers lucide-layers-3\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg>","RotateCcw":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate-ccw\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path></svg>","Cable":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-cable\" aria-hidden=\"true\"><path d=\"M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z\"></path><path d=\"M17 21v-2\"></path><path d=\"M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10\"></path><path d=\"M21 21v-2\"></path><path d=\"M3 5V3\"></path><path d=\"M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z\"></path><path d=\"M7 5V3\"></path></svg>","UsersRound":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users-round lucide-users-2\" aria-hidden=\"true\"><path d=\"M18 21a8 8 0 0 0-16 0\"></path><circle cx=\"10\" cy=\"8\" r=\"5\"></circle><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"></path></svg>","ArchiveRestore":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-archive-arrow-up lucide-archive-restore\" aria-hidden=\"true\"><path d=\"M12 13v8\"></path><path d=\"M20 8v11a2 2 0 0 1-2 2h-2\"></path><path d=\"M4 8v11a2 2 0 0 0 2 2h2\"></path><path d=\"m9 16 3-3 3 3\"></path><rect x=\"2\" y=\"3\" width=\"20\" height=\"5\" rx=\"1\"></rect></svg>","Settings2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings-2\" aria-hidden=\"true\"><path d=\"M14 17H5\"></path><path d=\"M19 7h-9\"></path><circle cx=\"17\" cy=\"17\" r=\"3\"></circle><circle cx=\"7\" cy=\"7\" r=\"3\"></circle></svg>","Laptop":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-laptop\" aria-hidden=\"true\"><path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\"></path><path d=\"M20.054 15.987H3.946\"></path></svg>","Workflow":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-workflow\" aria-hidden=\"true\"><rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"></path><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"></rect></svg>","Box":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-box\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>","BookOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"></path></svg>"}
+const I=n=>icons[n]||''
+const h=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const root=document.getElementById('mqttApp').attachShadow({mode:'open'})
+root.append(document.getElementById('brokerUI').content.cloneNode(true))
+const el=s=>root.querySelector(s),main=el('main'),modal=el('dialog'),frame=el('#frame')
+const groups=[
+ ['监控','LayoutDashboard',[['dashboard','集群概览'],['clients','客户端'],['subscriptions','订阅管理'],['retained','保留消息']]],
+ ['访问控制','ShieldCheck',[['authentication','客户端认证'],['authorization','客户端授权'],['banned-clients','黑名单']]],
+ ['集成','Workflow',[['webhook','Webhooks'],['rule','规则'],['connector','连接器']]],
+ ['管理','Cog',[['mqtt','MQTT 配置'],['listener','监听器'],['log','日志'],['gateway','网关'],['exhook','ExHooks'],['plugins','插件']]],
+ ['诊断工具','Gauge',[['websocket','WebSocket 客户端'],['log-trace','日志追踪']]],
+ ['系统设置','Layers3',[['users','用户'],['api-key','API 密钥']]]
+]
+const labels=Object.fromEntries(groups.flatMap(g=>g[2]))
+const titles={dashboard:{overview:'集群概览',nodes:'节点',metrics:'指标'},subscriptions:{subscription:'订阅',topics:'主题过滤器'},mqtt:{general:'通用',session:'会话','session-persistence':'会话持久化',retainer:'保留消息','system-topic':'系统主题','force-shutdown':'强制关闭'}}
+const defaults={dashboard:'overview',subscriptions:'subscription',mqtt:'general'},first='/dashboard/overview'
+let page='dashboard',tab='overview',param='',last=first,mini=innerWidth<1101,peek=false,expanded=new Set([0]),timer,range=1,clockStep=0,pageNo=1,filter='',state='',who='',submit,statCleared=false,selectedMenu=0
+const b=(t,a,cl='',ic='',attr='')=>`<button type="button" data-do="${h(a)}" class="${cl}" ${attr}>${I(ic)}${h(t)}</button>`
+const linkTo=(t,path)=>b(t,'to:'+path,'action'),ic=(i,a,t)=>b('',a,'icon',i,`aria-label="${t}" title="${t}"`)
+const s=(txt,on=true)=>`<span class="status ${on?'':'off'}">${h(txt)}</span>`
+const note=(t,w=false)=>`<p class="hint ${w?'caution':''}">${t}</p>`
+const row=(...xs)=>`<div class="row">${xs.join('')}</div>`
+const kv=x=>`<dl class="props">${Object.entries(x).map(([a,v])=>`<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>`
+const table=(cols,rows,msg='没有匹配的记录')=>`<div class="tablebox" tabindex="0" role="region" aria-label="${h(cols[0])}数据"><table><thead><tr>${cols.map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${rows.length?rows.map(r=>'<tr>'+r.map((v,i)=>`<td${['主题过滤器','主题','说明','原因','用途','服务地址','目标 URL','内容'].includes(cols[i])?' class="long"':''}>${v}</td>`).join('')+'</tr>').join(''):`<tr><td class="empty" colspan="${cols.length}">${msg}</td></tr>`}</tbody></table></div>`
+const wire=v=>`<span class="wire">${h(/^\s|\s$/.test(v)?JSON.stringify(v):v)}</span>`
+const bytes=v=>new TextEncoder().encode(v).length
+const opt=(arr,val)=>arr.map(v=>`<option ${String(v)===String(val)?'selected':''}>${h(v)}</option>`).join('')
+const fld=(name,label,value='',type='text',extra='')=>`<label>${h(label)}${Array.isArray(type)?`<select required name="${name}">${opt(type,value)}</select>`:type==='textarea'?`<textarea name="${name}" maxlength="1200" ${name==='body'?'aria-describedby="byteCount"':'required'}>
+${h(value)}</textarea>`:`<input autocomplete="off" required name="${name}" type="${type}" value="${h(value)}" ${type==='text'?'maxlength="128"':''} ${extra}>`}</label>`
+function say(t){clearTimeout(timer);el('.snack').textContent=t;timer=setTimeout(()=>el('.snack').textContent='',3300)}
+function popup(title,content,ok='',fn=null,big=false,warning=false){
+ if(modal.open)modal.close()
+ submit=fn
+ modal.classList.toggle('big',big)
+ modal.innerHTML=`<form id="prompt" autocomplete="off"><div class="modalHead between"><h2 id="modalTitle">${h(title)}</h2>${ic('X','close','关闭')}</div><div class="modalBody fields">${content}<p class="error" role="alert"></p></div>${ok?`<div class="modalFoot">${b('取消','close')}<button class="primary ${warning?'danger':''}" type="submit">${h(ok)}</button></div>`:''}</form>`
+ modal.showModal();modal.scrollTop=0;modal.querySelector('input,select,textarea')?.focus()
+}
+function ask(title,body,fn,ok='确认'){popup(title,'<p>'+body+'</p>',ok,fn,false,true)}
+let listOrigin,pendingView,sequence=0
+function here(){
+ return {path:last,filter,state,who,pageNo,y:window.scrollY,x:el('.tablebox')?.scrollLeft||0}
+}
+function remember(){
+ const view=here()
+ try{history.replaceState({broker:view,origin:listOrigin},'')}catch{}
+ return view
+}
+function go(path){
+ if(modal.open)modal.close()
+ if(!path.startsWith('/'))path='/'+path
+ const source=remember()
+ if(path.startsWith('/clients/detail/')&&['clients','subscriptions'].includes(page)&&tab!=='detail')listOrigin=source
+ else if(!path.startsWith('/clients/detail/'))listOrigin=null
+ if(location.hash==='#'+path)showRoute(path)
+ else location.hash=path
+}
+function menu(mobile=false){
+ let list=groups.map(([title,ico,items],i)=>{
+  const show=mobile||expanded.has(i)
+  return `${mobile?`<h3 class="group">${I(ico)}${title}</h3>`:`<button class="group ${selectedMenu===i?'current':''}" aria-label="${title}" title="${title}" data-do="expand:${i}" aria-expanded="${show}">${I(ico)}<span class="caption">${title}</span>${I('ChevronDown')}</button>`}
+  ${show?`<div class="submenu">${items.map(([key,name])=>(key==='mqtt'?'<div class="subgroup">集群配置</div>':key==='gateway'?'<div class="subgroup">插件扩展</div>':'')+b(name,'to:'+key,'','',key===page?'aria-current="page"':'')).join('')}</div>`:''}`
+ }).join('')
+ if(mobile)return list
+ const at=el('nav')?.scrollTop||0
+ frame.classList.toggle('mini',mini)
+ el('aside').classList.toggle('peek',peek)
+ el('aside').innerHTML=`<div class="brand">${I('Boxes')}<span class="caption">MQTT 控制台</span></div><nav>${list}</nav><button class="fold" aria-label="${mini?'展开':'收起'}侧栏" data-do="fold">${I('PanelLeft')}<span class="caption">MQTT 5.0</span></button>`
+ el('nav').scrollTop=at
+}
+function renderHeader(){
+ el('header').innerHTML=`<div class="title-line">${b('','menu','mobile icon','Menu','aria-label="打开菜单"')}<h1>${labels[page]}</h1></div>
+ <div class="topRight"><span class="demo">模拟<span>数据</span></span>
+ <button data-do="search" class="quick" aria-label="快速查找">${I('Search')}<span>快速查找</span><kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button>
+ ${b('','help','aux icon','CircleHelp','title="使用帮助" aria-label="使用帮助"')}
+ ${b('','prefs','aux icon','Settings2','title="控制台设置" aria-label="控制台设置"')}
+ <button class="account" data-do="to:users" aria-label="用户管理"><span class="avatar">${h(operator[0].toUpperCase())}</span><span class="account-name">${h(operator)}</span></button></div>`
+}
+const tabs=()=>titles[page]?`<div class="tabs">${Object.entries(titles[page]).map(([k,v])=>b(v,'to:'+page+'/'+k,'','',k===tab?'aria-current="page"':'')).join('')}</div>`:''
+const node='mqtt@10.0.1.21'
+let nextId=0
+const clients=['GW-01','GW-02','LAB-004','LAB-005','LAB-006','LAB-007','LAB-008','LAB-010','LAB-011','LAB-012','ENV-001','ENV-002','telemetry-worker','alarm-service','archive-worker','lab-monitor'].map((id,i)=>({
+ id,key:++nextId,user:i<2?'lab-gateway':i<10?'lab-client':i<12?'env-client':'data-service',online:![2,3,14].includes(i),ip:'10.0.'+(i<10?'2':'3')+'.'+(31+i),ttl:600,received:34+21*i,sent:18+i*2,
+ topics:i<12?[[id.startsWith('ENV')?'env/'+id+'/cmd':'lab/'+id+'/cmd',1],['common/time',0]]:i===12?[['lab/+/data',1],['env/+/data',1]]:i===13?[['+/+/alert',1]]:i===14?[['lab/+/data',1]]:[['lab/#',0]]
+}))
+const client=k=>clients.find(c=>c.key===Number(k))
+const subs=()=>clients.flatMap(c=>c.topics.map(([topic,qos],idx)=>({c,topic,qos,idx})))
+const topics=()=>[...new Set(subs().map(x=>x.topic))]
+const onlineCount=()=>clients.filter(c=>c.online).length
+const times=['最近 1 小时','最近 6 小时','最近 12 小时','最近 24 小时','最近 3 天','最近 7 天']
+const rate=(n,color)=>`<svg class="bars" viewBox="0 0 320 42" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:32},(_,i)=>{const v=i===31?31:Math.round(28+6*Math.sin((i+clockStep)*(n?1.8:.7))+4*Math.cos(i*3.7+n*3+clockStep));return `<rect x="${i*10}" y="${41-v}" width="7.6" height="${v}" fill="${color}"/>`}).join('')}</svg>`
+function stat(name,v,ico,url){
+ return `<button class="stat" data-do="to:${url}"><span class="lab">${I(ico)}${name}</span><b class="${typeof v==='string'?'off':''}">${v}</b></button>`
+}
+function nodeInfo(){
+ return `<div class="nodeinfo"><div class="node-title"><h3>节点信息</h3>${b('查看节点','to:dashboard/nodes','action','ArrowRight')}</div>${kv({'节点名称':node,'节点角色':'单机','运行时间':'7 天 4 小时 21 分','协议版本':'MQTT 5.0','当前连接':onlineCount(),'文件描述符上限':'65,536','订阅数':subs().length,'CPU 负载':'0.26 / 0.32 / 0.31','主题数':topics().length,'内存使用':'<span class="meter"><i style="width:36%"></i></span>36%'})}</div>`
+}
+function orbit(){return `<div class="orbit"><span class="count">${I('Box')}1 个节点</span><button aria-label="查看单机节点信息" data-do="node"><svg width="224" height="224" viewBox="0 0 224 224" aria-hidden="true"><circle cx="112" cy="112" r="108" fill="#e3ebfb"/><circle cx="112" cy="112" r="74" fill="var(--cool)"/><circle cx="112" cy="112" r="55" fill="#d2e2ff"/><path fill="#a6c4fa" d="M112 78l30 17v34l-30 17-30-17V95Z"/><path fill="#2255bb" d="M112 86l23 13v26l-23 13-23-13V99Z"/><path fill="#6fa4ff" d="M112 86l23 13-23 14-23-14Z"/><path fill="#397af1" d="M112 113l23-14v26l-23 13Z"/></svg></button></div>`}
+const metrics=['消息流入','消息流出','丢弃消息','当前连接','主题数','订阅数'],colors=['var(--rate-in)','var(--rate-out)','var(--drop)','var(--connections)','var(--topics)','var(--subscriptions)']
+function chart(i,big=false){
+ const peak=[60,120,4,24,24,48][i],col=colors[i],step=peak/4,typ=[38,73,0,onlineCount(),topics().length,subs().length][i]
+ let vals=Array.from({length:61},(_,j)=>{
+  const x=j+range*5+i*76
+  const jitter=Math.sin(x*13.17)*Math.cos(x*22.49)
+  let n=i<2?typ*(.85+.17*Math.sin(x*.24)+.09*Math.sin(x*.11)+.21*jitter):i===2?(j%23===3?1:j===36?2:0):typ-Math.floor((60-j)/20)+(j>25&&j<40?1:0)
+  return statCleared?0:Math.max(0,Math.round(n))
+ })
+ if(!statCleared)vals[60]=typ
+ const max=Math.max(peak,Math.ceil(Math.max(...vals)/4)*4),coords=vals.map((v,j)=>[36+j*5,147-v*124/max]),path='M'+coords.map(v=>v.join(',')).join(' L')
+ const t=j=>{const d=new Date(Date.UTC(2026,11,15,10,42)-[1,6,12,24,72,168][range-1]*3600000*(1-j/60));return d.toISOString().slice(range<5?11:5,range<5?16:10).replace('-','/')}
+ return `<svg class="graph" viewBox="0 0 354 177" role="img" aria-label="${metrics[i]}，${times[range-1]}，最高 ${Math.max(...vals)}"><g fill="#52617a" font-size="12">${[0,1,2,3,4].map(v=>`<path d="M36 ${147-31*v}H336" stroke="#dee6f2"/><text x="28" y="${151-31*v}" text-anchor="end">${v*max/4}</text><text x="${36+75*v}" y="167" text-anchor="middle">${t(v*15)}</text>`).join('')}</g>
+ <path d="${path}V147H36Z" fill="${col}" opacity=".10"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
+ ${coords.map(([x,y],j)=>`<rect x="${x-2.5}" y="14" width="5" height="135" fill="transparent"><title>${t(j)}　${vals[j]}</title></rect>`).join('')}</svg>
+ ${big?row('最高 '+Math.max(...vals),'最低 '+Math.min(...vals),'最新 '+vals[60],'<small>'+times[range-1]+' · '+(i<2?'条 / 秒':i===2?'条 / 采样周期':'瞬时数量')+'</small>'):''}`
+}
+function overview(){
+ return `<div class="overview">
+ <div class="card rates">${['流入','流出'].map((name,i)=>`<div><span class="lab">消息${name}速率<b>${i?73:38} 条/秒</b></span>${rate(i,colors[i])}</div>`).join('')}</div>
+ <div class="pairs"><div class="card counts">${stat('总连接数',clients.length,'Cable','clients')}${stat('在线连接数',onlineCount(),'Laptop','clients/online')}</div>
+ <div class="card counts">${stat('订阅数',subs().length,'BookOpen','subscriptions')}${stat('共享订阅','未启用','UsersRound','retained/shared')}</div></div>
+ <div class="tail"><div class="card counts">${stat('主题数',topics().length,'Waypoints','subscriptions/topics')}</div><div class="card counts">${stat('保留消息','未启用','ArchiveRestore','retained')}</div></div></div>
+ <section class="node">${orbit()}${nodeInfo()}</section>
+ <div class="between"><select id="range" aria-label="统计时间范围">${opt(times,times[range-1])}</select>${statCleared?b('恢复示例','recover'):ic('RotateCcw','resetChart','重置监控历史')}</div>
+ ${statCleared?'<p class="hint pane">模拟历史已清空，当前连接和订阅未变。</p>':''}
+ <div class="plots">${metrics.map((name,i)=>`<section class="card plot"><div class="between"><h3>${name}</h3>${ic('ArrowUpRight','chart:'+i,'查看'+name+'趋势')}</div>${chart(i)}</section>`).join('')}</div>`
+}
+function dashboard(){
+ if(tab==='nodes')return table(['节点名称','角色','运行状态','在线连接','订阅数','内存使用','操作'],[[b(node,'node','action'),'单机',s('运行中'),onlineCount(),subs().length,'36%',b('节点详情','node','action')]])
+ if(tab==='metrics')return `<div class="gap">${row(s(node),'<small>本次启动以来 · 模拟计数</small>')}${table(['类型','指标','累计值'],[['消息','messages.received',48210+published],['消息','messages.sent',89924+delivered],['消息','messages.dropped',3],['连接','live_connections',onlineCount()],['订阅','subscriptions.count',subs().length],['会话','connections',clients.length]])}</div>`
+ return overview()
+}
+function toolsBar(label,options=[],action=''){
+ return `<div class="bar"><form id="filter" class="tool"><input placeholder="${label}" aria-label="${label}" name="query" value="${h(filter)}">${options.length?`<select name="state" aria-label="筛选状态">${opt(options,state)}</select>`:''}<button class="primary">查询</button>${b('重置','clear')}</form>${action}</div>`
+}
+const match=(...vals)=>vals.some(v=>String(v).toLowerCase().includes(filter.toLowerCase()))
+function listing(head,rows){
+ const limit=10,n=Math.max(1,Math.ceil(rows.length/limit))
+ pageNo=Math.min(Math.max(1,pageNo),n)
+ return table(head,rows.slice((pageNo-1)*limit,pageNo*limit))+
+ `<div class="between pane"><small>共 ${rows.length} 条</small>${row(b('','prev','','ChevronLeft',`aria-label="上一页" ${pageNo===1?'disabled':''}`),pageNo+' / '+n,b('','next','','ChevronRight',`aria-label="下一页" ${pageNo===n?'disabled':''}`))}</div>`
+}
+const toClient=c=>linkTo(c.id,'clients/detail/'+c.key)
+function clientList(){
+ if(tab==='detail'){
+  const c=client(param)
+  if(!c)return note('当前会话已结束。'+linkTo('返回客户端列表','clients'))
+  return `<div class="gap"><div class="between">${row(ic('ArrowLeft','returnList','返回来源列表'),'<h2>'+h(c.id)+'</h2>',s(c.online?'在线':'离线',c.online))}
+  ${row(b('日志追踪','trace:'+c.key),c.online?b('踢除','kick:'+c.key,'danger'):'')}</div>
+  <div class="card box">${kv({'用户名':h(c.user),'IP 地址':c.ip,'协议版本':'MQTT 5.0','所属节点':node,'会话过期时间':c.ttl+' 秒','接收最大值':16,'Clean Start':c.demo?'是':'否','最大报文':1024+' 字节','接收消息':c.received+' 条','发送消息':c.sent+' 条'})}</div>
+  <div class="between"><h3>订阅列表</h3>${c.online?b('添加订阅','addSub:'+c.key,'primary','Plus'):''}</div>
+  ${table(['主题过滤器','QoS','操作'],c.topics.map(([t,q],i)=>[wire(t),q,b('取消订阅','delSub:'+c.key+':'+i,'action danger')]),'此会话暂无订阅')}</div>`
+ }
+ const cs=clients.filter(c=>match(c.id,c.ip,c.user)&&(!['在线','离线'].includes(state)||c.online===(state==='在线')))
+ return toolsBar('客户端 ID、用户名或 IP',['全部状态','在线','离线'],ic('RefreshCw','refresh','刷新客户端'))+
+ listing(['客户端 ID','用户名','状态','IP 地址','协议','订阅数','会话过期','操作'],cs.map(c=>[toClient(c),h(c.user),s(c.online?'在线':'离线',c.online),c.ip,'5.0',c.topics.length,c.ttl+' 秒',linkTo('详情','clients/detail/'+c.key)+(c.online?b('踢除','kick:'+c.key,'action danger'):'')]))
+}
+function subscriptionList(){
+ if(tab==='topics')return toolsBar('按过滤器原文查找')+'<p class="muted bar">按订阅过滤器的文字查找，如 lab/+/data。订阅数不代表已送达。</p>'+listing(['主题过滤器','订阅数','节点','操作'],topics().filter(t=>t.includes(filter)).map(t=>[wire(t),subs().filter(x=>x.topic===t).length,node,b('查看订阅','byTopic:'+t,'action')]))
+ const rows=subs().filter(x=>match(x.c.id,x.topic)&&(!who||x.topic===who)&&(!['0','1'].includes(state)||state===String(x.qos)))
+ return toolsBar('主题过滤器或客户端 ID',['全部 QoS','0','1'],b('添加订阅','addSub','primary','Plus'))+(who?row('<span>仅看 '+wire(who)+'</span>',b('清除','clear','action')):'')+
+ listing(['客户端 ID','主题过滤器','QoS','状态','操作'],rows.map(x=>[toClient(x.c),wire(x.topic),x.qos,s(x.c.online?'在线':'离线',x.c.online),b('取消订阅','delSub:'+x.c.key+':'+x.idx,'action danger')]))
+}
+function validFilter(t){return !!t&&!t.startsWith('$share/')&&!t.includes('\0')&&t.split('/').every((v,i,all)=>v==='+'||v==='#'&&i===all.length-1||!/[+#]/.test(v))}
+function fits(f,t){
+ if(t.startsWith('$')&&!f.startsWith('$'))return false
+ const a=f.split('/'),x=t.split('/')
+ for(let i=0;i<a.length;i++){if(a[i]==='#')return true;if(i>=x.length||a[i]!=='+'&&a[i]!==x[i])return false}
+ return a.length===x.length
+}
+function putSub(c,t,q,fromClient=false){
+ if(!c?.online)return '请先选择在线客户端'
+ if(!validFilter(t))return '请输入有效的普通主题过滤器。+ 占一整层，# 只能在最后一层。'
+ if(c.demo&&!allowed('订阅',t)){
+  if(!fromClient)audit(c,'添加订阅',t,'拒绝 · 不符合目标客户端授权')
+  return '客户端授权拒绝此订阅'
+ }
+ const old=c.topics.find(v=>v[0]===t),before=old?.[1]
+ if(old)old[1]=Number(q)
+ else c.topics.push([t,Number(q)])
+ if(!fromClient)audit(c,old?'替换订阅':'添加订阅',t,(old?'QoS '+before:'无')+' → QoS '+q+' · 成功')
+}
+function addSub(k){
+ let list=clients.filter(c=>c.online&&(!k||c.key===+k))
+ if(!list.length)return say('没有可订阅的在线客户端')
+ popup('添加订阅',fld('id','客户端 ID',list[0].id,list.map(c=>c.id))+fld('topic','主题过滤器','lab/+/data')+fld('q','QoS',1,[0,1])+note('同一过滤器会更新 QoS。管理操作单独记录，诊断连接沿用 lab-test 的授权。'),'确认订阅',v=>putSub(list.find(c=>c.id===v.id),v.topic,v.q))
+}
+const config={general:[['最大报文大小（字节）',1048576,256,268435455],['接收最大值',32,1,65535],['主题别名上限',16,0,65535]],session:[['最大订阅数',256,1,65535],['离线队列长度',1000,1,100000],['最大会话过期时间（秒）',86400,0,4294967295]],log:[['日志级别','warning',['error','warning','info','debug']],['输出位置','文件',['文件','控制台']],['保留文件数',10,1,100]]}
+const later={
+ retained:['保留消息','首批连接声明 Retain Available 为 0。控制台暂不接收或清理保留消息。','保留发布、覆盖、清除、订阅补发和重启恢复','发布后查询保留消息，核对主题、发布时间、QoS 与到期时间。'],
+ shared:['共享订阅','首批连接声明 Shared Subscription Available 为 0。','同组分配、掉线重选与积压处理','按共享组查看订阅和成员。'],
+ retainer:['保留消息配置','保留消息尚未开放。','保留消息能力','配置容量、到期时间和存储方式。'],
+ 'system-topic':['系统主题','本期在指标中查看运行数据。','系统主题发布及访问控制','调整系统主题的发布周期。'],
+ 'force-shutdown':['强制关闭','需要先确定单连接的资源限制。','连接资源计量与过载恢复','按会话内存和积压设置关闭阈值。'],
+ gateway:['协议网关','将其他协议的消息转换为 MQTT 消息。当前仅提供 MQTT 原生接入。','逐协议适配与鉴权验收','选择协议，配置接入端口、认证与转换。'],
+ exhook:['ExHooks','当前未实现外部钩子服务。','回调超时、故障降级与兼容验证','配置回调地址、事件和失败策略。'],
+ plugins:['插件','当前原型不加载外部程序包。','扩展接口、签名验证和回退机制','查看插件版本，执行安装、启停和卸载。']
+}
+function planned(key){
+ const [title,msg,pre,use]=later[key]
+ return `<div class="gap narrow">${row('<h2>'+title+'</h2>',s('暂未开放',false))}${note(msg)}<h3>后续操作</h3><p>${use}</p><h3>开放条件</h3><p>${pre}</p>${row(linkTo('查看当前能力','mqtt/general'))}</div>`
+}
+function settings(){
+ let key=page==='log'?'log':tab
+ if(key==='session-persistence')return `<div class="narrow gap"><h2>会话持久化</h2>${note('本页只展示单机验收条件。离线待发和已发未确认需分别重启 Broker 验证。')}${kv({'协议':'MQTT 5.0','恢复请求':'同一客户端 ID，Clean Start = 0','恢复成功':'Session Present = 1','会话过期':'按协商值','离线待发':'到期不发，保留剩余期限','未确认 QoS 1':'续接后沿用原编号，DUP = 1'})}${row(linkTo('查看离线会话','clients/offline'))}</div>`
+ if(!config[key])return planned(key)
+ return `<form id="cfg" class="fields narrow">${key==='general'?note('MQTT 5.0　·　最高 QoS 1　·　保留消息与共享订阅未开放'):''}${config[key].map(([name,val,min,max],i)=>fld('f'+i,name,val,Array.isArray(min)?min:'number',`min="${min}" max="${max}"`)).join('')}${note('仅演示配置变更。保存后可回看，不改变现有连接。')}<div class="row"><button class="primary">保存配置</button>${b('撤销修改','refresh')}</div></form>`
+}
+
+// 首期管理对象与可复核的样例。所有写操作仅影响此次浏览中的样例。
+const registry={
+ authentication:['认证器',['名称',['认证方式','密码认证','客户端证书'],['数据源','内置数据库','HTTP 服务']],[['客户端身份','密码认证','内置数据库',true]],'认证器核对客户端身份。示例连接使用预置测试用户 lab-test，不采集实际密码。'],
+ authorization:['授权规则',[['权限','允许','拒绝'],['操作','发布和订阅','发布','订阅'],'主题过滤器'],[['允许','发布和订阅','test/#',true],['拒绝','发布和订阅','#',true]],'仅模拟用户 lab-test。按顺序采用首条覆盖请求的启用规则，未命中时拒绝。变更后移除已失去授权的订阅，投递前再核对具体主题。恢复授权后需重新订阅。'],
+ 'banned-clients':['黑名单项',['客户端 ID','原因'],[['retired-sensor','样机已退役',true]],'模拟连接时检查客户端 ID。新增黑名单不会踢除已在线客户端。'],
+ webhook:['Webhook',['名称','目标 URL','主题过滤器'],[['alarm-notify','https://notify.example.invalid/alerts','+/+/alert',true]],'在本地查看主题匹配结果。示例不会向外部地址发请求。'],
+ connector:['连接器',['名称',['类型','HTTP','MQTT'],'服务地址'],[['lab-data','HTTP','https://lab.example.invalid/data',true]],'连接器保存目标配置，供规则引用。配置状态不表示已连通。'],
+ rule:['规则',['规则名称','主题过滤器','连接器'],[['telemetry','lab/+/data','lab-data',true]],'试运行可验证主题匹配和目标选择。SQL 编辑、投递重试和实际转发待后续验收。'],
+ listener:['监听器',['名称',['类型','TCP','SSL','WS','WSS'],['监听端口',1,65535]],[['tcp:default','TCP','1883',true],['ssl:default','SSL','8883',false],['ws:default','WS','8083',false]],'本期验收 TCP。其余协议仅供对照，暂未开放。此处不会启动或停止真实端口。'],
+ 'log-trace':['追踪任务',['任务名称',['追踪方式','客户端 ID','主题'],'匹配值'],[['样例调试','主题','test/#',true]],'仅记录启用后的模拟事件。区分协议、授权和管理操作。↑ 表示客户端发送，↓ 表示客户端接收，# 后为报文编号。'],
+ users:['用户',['用户名','说明'],[['admin','实例管理员',true],['monitor','监控值守',true]],'控制台用户共用固定菜单。模拟切换仅变更当前操作者，当前账户不能停用或删除。真实登录、退出与恢复由管理服务验证。'],
+ 'api-key':['API 密钥',['名称','用途'],[['local-read','内网指标采集',true]],'密钥仅展示模拟标识。删除或停用后只能查看变更结果，不产生真实凭据。']
+}
+const items=k=>registry[k][2]
+const enabled=(k,r)=>!!r.at(-1)
+const locked=(k,r)=>k==='users'&&(r[0]===operator||r.at(-1)&&items(k).filter(u=>u.at(-1)).length===1)
+const reserved=(k,r)=>k==='listener'&&r[1]!=='TCP'
+const fieldName=def=>Array.isArray(def)?def[0]:def
+let eventSeq=0,events=[],published=0,delivered=0,draft={id:'dashboard-test',sub:'test/+',pub:'test/hello',msg:'{"temperature":23.6}',q:'1'}
+const demo=()=>clients.find(c=>c.demo)
+let operator='admin',labEnabled=true,aclVersion=1,aclTime='初始配置'
+function audit(c,action,topic,detail){
+ record(c.id,action,topic,detail,'管理',operator)
+}
+function record(id,type,topic='',body='',source='协议',detail=''){
+ const ev={seq:++eventSeq,id,type,topic,body,source,detail}
+ for(const r of items('log-trace'))if(r.at(-1)&&(r[1]==='客户端 ID'?r[2]===id:topic&&fits(r[2],topic))){r.history??=[];r.history.unshift(ev)}
+ if(source!=='管理'&&(demo()?.id===id||id===draft.id))events.unshift(ev)
+}
+const eventTable=arr=>'<div class="events">'+table(['序号','事件','客户端 ID','主题','内容'],arr.map(e=>{
+ const payload=e.type.startsWith('PUBLISH')
+ const value=payload?(e.body?wire(e.body)+'<br>':'')+'<small>'+bytes(e.body)+' 字节</small>':h(e.body)||'—'
+ return [e.seq,h(e.type)+'<br><small>'+h(e.source)+(e.detail?' · '+h(e.detail):'')+'</small>',wire(e.id),e.topic?wire(e.topic):'—',value]
+}),'暂无事件。请先连接模拟客户端或检查追踪条件。')+'</div>'
+function handover(){
+ const steps=[
+  ['初始化控制台','客户在安装主机本地创建首个账户，设置独立口令。初始化完成后关闭首次入口。在客户内网登录并验证退出后旧会话失效。'],
+  ['接入 MQTT 客户端','在本地部署工具中单独创建 MQTT 身份，设置允许的发布和订阅主题。用独立 TCP 客户端验证正确、错误及停用凭据。'],
+  ['交接与恢复','确认客户账户可登录后停用交付临时账户。若所有人都无法登录，由主机管理员在本机重置指定账户，撤销旧会话，重新登录并核对审计记录。']
+ ]
+ popup('私有化部署与恢复',note('交付流程预览。此处不采集密码，也不会修改客户实例。')+steps.map(([title,body],i)=>`<section class="step"><h3>${i+1}. ${title}</h3><p>${body}</p></section>`).join('')+row(linkTo('查看客户端认证','authentication'),linkTo('查看主题授权','authorization')))
+}
+function contextActions(){
+ const actions=[]
+ if(page==='users')actions.push(b('部署与恢复','handover'))
+ if(page==='authorization')actions.push('<small>授权 v'+aclVersion+' · '+aclTime+'</small>')
+ if(page==='authentication')actions.push(s('lab-test '+(labEnabled?'已启用':'已停用'),labEnabled),b(labEnabled?'停用测试用户':'启用测试用户','lab',labEnabled?'danger':''))
+ if(['authorization','authentication','log-trace','banned-clients'].includes(page))actions.push(linkTo('打开 WebSocket 客户端','websocket'))
+ return actions.length?'<div class="pane">'+row(...actions)+'</div>':''
+}
+function registryList(){
+ const [title,fields,list,intro]=registry[page]
+ const action=b('创建'+title,'create','primary','Plus')
+ let rows=list.map((r,i)=>{
+ const on=enabled(page,r),blocked=reserved(page,r)
+ const actions=(page==='log-trace'?b('记录','logs:'+i,'action'):'')+(['rule','webhook'].includes(page)?b('试运行','probe:'+i,'action'):'')+
+ (locked(page,r)?'<small>当前用户</small>':blocked?b('查看','view:'+i,'action'):
+ (page==='users'&&on?b('模拟切换','switch:'+i,'action'):'')+
+ b('编辑','edit:'+i,'action')+b(on?'停用':'启用','toggle:'+i,'action')+b('删除','delete:'+i,'action danger'))
+ return match(...r.slice(0,-1))?[...r.slice(0,-1).map((v,j)=>fieldName(fields[j])==='主题过滤器'||page==='log-trace'&&j===2?wire(v):h(v)),...(page==='api-key'?['demo_'+h(r[0]).slice(0,22)]:[]),s(blocked?'未开放':on?'已启用':'已停用',on&&!blocked),actions]:null
+ }).filter(Boolean)
+ return toolsBar('搜索'+title,[],action)+listing([...fields.map(fieldName),...page==='api-key'?['模拟标识']:[],'状态','操作'],rows)+`<div class="pane">${note(intro)}</div>`+
+ contextActions()
+}
+function editRow(i,initial=[]){
+ const k=page,[name,fields,list]=registry[k],r=list[i],values=r||initial
+ if(k==='rule'&&!items('connector').length)return say('请先创建连接器')
+ const content=fields.map((field,j)=>{
+  let label=fieldName(field),kind=Array.isArray(field)?field.slice(1):'text',extra=''
+  if(k==='rule'&&j===2)kind=items('connector').map(c=>c[0])
+  if(k==='listener'&&j===1)kind=['TCP']
+  if(Array.isArray(kind)&&typeof kind[0]==='number'){extra=`min="${kind[0]}" max="${kind[1]}"`;kind='number'}
+  if(k==='connector'&&j===0&&r)extra='readonly'
+  return fld('n'+j,label,values[j]??'',kind,extra)
+ }).join('')
+ popup((r?'编辑':'创建')+name,content+(k==='authorization'&&!r?note('新规则将放在最前面，优先于现有规则。'):'')+(k==='log-trace'&&r?note('修改匹配条件后重新记录，原模拟记录将清空。'):''),
+ r?'保存':'创建',form=>{
+  const vals=fields.map((f,j)=>{
+   const val=form['n'+j]
+   return f==='主题过滤器'||(k==='log-trace'&&j===2)||(k==='banned-clients'&&j===0)?val:val.trim()
+  })
+  if(vals.some(v=>!v))return '请填完所有字段'
+  if(list.some(a=>a!==r&&(k==='authorization'?a.slice(0,-1).join('\n')===vals.join('\n'):a[0]===vals[0])))return '已有相同记录，请修改后重试'
+  if(k==='listener'&&list.some(a=>a!==r&&+a[2]===+vals[2]))return '该监听端口已被占用'
+  if(k==='users'&&!/^[\w.-]+$/.test(vals[0]))return '用户名限字母、数字、点、下划线及连字符'
+  if(k==='webhook'&&!/^https?:\/\/[^/\s]+/i.test(vals[1]))return '请填写 HTTP 或 HTTPS 地址'
+  if(k==='connector'&&!(vals[1]==='HTTP'?/^https?:\/\/[^/\s]+/i:/^mqtts?:\/\/[^/\s]+/i).test(vals[2]))return '请检查服务地址与连接类型'
+  const f=fields.findIndex(d=>d==='主题过滤器')
+  if(f>=0&&!validFilter(vals[f])||k==='log-trace'&&vals[1]==='主题'&&!validFilter(vals[2]))return '主题过滤器不符合规则'
+  const entry=[...vals,r?r.at(-1):true]
+  if(r)list[i]=entry
+  else list.unshift(entry)
+  if(k==='authorization')applyRules()
+  filter='';pageNo=1
+ })
+}
+function changeItem(action,i){
+ const k=page,[name,fields,list]=registry[k],r=list[i]
+ if(!r||locked(k,r)||reserved(k,r)&&action!=='view')return
+ if(action==='switch'&&k==='users'&&r.at(-1)){
+  operator=r[0];renderHeader();draw();say('当前模拟账户为 '+operator);return
+ }
+ if(action==='edit')return editRow(i)
+ if(action==='view')return popup(name,kv(Object.fromEntries(fields.map((f,j)=>[fieldName(f),h(r[j])])))+note('待对应传输方式完成后开放。'))
+ if(action==='logs')return popup('追踪记录 · '+r[0],note('管理操作按操作者记录。协议事件使用 ↑ 和 ↓ 标明收发方向。')+eventTable(r.history||[]),'',null,true)
+ if(action==='probe')return popup('试运行 · '+r[0],fld('topic','输入发布主题',k==='rule'?'lab/LAB-006/data':'lab/LAB-006/alert')+b('测试匹配','testMatch:'+i,'primary')+'<div id="probeResult" role="status"></div>')
+ const remove=action==='delete',op=remove?'删除':r.at(-1)?'停用':'启用'
+ if(k==='connector'&&remove&&items('rule').some(a=>a[2]===r[0]))return popup('连接器仍被引用',note('请先调整引用此连接器的规则。')+linkTo('查看规则','rule'))
+ ask(op+name,'确认'+op+'「'+h(r.slice(0,-1).join(' · '))+'」？仅修改当前页面的模拟数据。',()=>{
+  if(remove)list.splice(i,1)
+  else r[r.length-1]=!r.at(-1)
+  if(k==='authorization')applyRules()
+ },op)
+}
+// 新订阅按完整过滤器授权。部分重叠的例外在每次实际投递前按具体主题复核。
+function covers(rule,filter){
+ if(filter.startsWith('$')&&!rule.startsWith('$'))return false
+ const a=rule.split('/'),b=filter.split('/')
+ for(let i=0;i<a.length;i++){
+  if(a[i]==='#')return true
+  if(i>=b.length||b[i]==='#'||a[i]!=='+'&&a[i]!==b[i])return false
+ }
+ return a.length===b.length
+}
+function allowed(act,t){
+ const rule=items('authorization').find(r=>r.at(-1)&&(r[1]===act||r[1]==='发布和订阅')&&covers(r[2],t))
+ return rule?.[0]==='允许'
+}
+function applyRules(){
+ aclVersion++
+ aclTime=new Date().toLocaleTimeString('zh-CN',{hour12:false})
+ const c=demo()
+ if(!c)return
+ c.topics=c.topics.filter(([t,q])=>{
+  if(allowed('订阅',t))return true
+  record(c.id,'撤销订阅',t,'QoS '+q+' → 无 · 请在恢复授权后重新订阅','授权','v'+aclVersion+' · '+aclTime)
+  return false
+ })
+}
+function ws(){
+ const c=demo()
+ return `<div class="gap">
+ ${note('离线模拟 · MQTT 5.0 · 用户 lab-test · 授权 v'+aclVersion+'。仅在本页模拟收发，真实 TCP 接入需用独立客户端验证。')}
+ <div class="between"><div class="row">${s(c?'已连接':'未连接',!!c)}<label class="row">客户端 ID<input id="wsid" aria-label="客户端 ID" maxlength="48" value="${h(c?.id||draft.id)}" ${c?'readonly':''}></label>${b(c?'断开':'连接','connect',c?'danger':'primary')}</div>${row(c?toClient(c):'',linkTo('查看授权','authorization'))}</div>
+ <div class="cols">
+ <section class="card box gap"><h3>订阅</h3><form id="wsSub" class="fields">${fld('topic','主题过滤器',draft.sub)}<div class="row"><button class="primary" ${c?'':'disabled'}>订阅 · QoS 1</button></div></form>
+ <div>${c?.topics.map(([t,q],i)=>row(wire(t),'<span class="muted">QoS '+q+'</span>',b('取消订阅','delSub:'+c.key+':'+i,'action danger'))).join('')||'<small>暂无订阅</small>'}</div></section>
+ <section class="card box gap"><h3>发布</h3><form id="wsPub" class="fields">${fld('topic','发布主题',draft.pub)}${fld('body','消息内容',draft.msg,'textarea')}<small id="byteCount">${bytes(draft.msg)} 字节 · UTF-8，保留空格，可发空消息</small><div class="row"><label class="qos">发布 QoS<select aria-label="发布 QoS" name="q">${opt(['0','1'],draft.q)}</select></label><button class="primary" ${c?'':'disabled'}>发布</button></div></form></section></div>
+ <div class="between"><h3>消息记录</h3>${row(linkTo('日志追踪','log-trace'),b('清空记录','clearLog'))}</div>${eventTable(events)}</div>`
+}
+function dropClient(c){
+ if(page==='websocket')record(c.id,'DISCONNECT','','连接已断开','协议','↑ 0x00')
+ else{
+  audit(c,page==='authentication'?'停用测试用户':'踢除连接','','在线 → 断开 · 成功')
+  if(c.demo)record(c.id,'连接已断开','',page==='authentication'?'测试用户已停用':'控制台已踢除连接','管理通知')
+ }
+ if(c.ttl)c.online=false
+ else clients.splice(clients.indexOf(c),1)
+}
+function connect(){
+ const c=demo()
+ if(c)dropClient(c)
+ else{
+  const id=el('#wsid').value
+  if(!id)return say('请填写客户端 ID')
+  if(clients.some(v=>v.id===id))return say('此 ID 已存在，请换一个 ID')
+  draft.id=id
+  let err=!labEnabled?'测试用户 lab-test 已停用':items('banned-clients').some(r=>r[0]===id&&r.at(-1))?'已列入黑名单':!items('authentication').some(r=>r[1]==='密码认证'&&r[2]==='内置数据库'&&r.at(-1))?'无可用的内置密码认证器':''
+  if(!err)clients.unshift({id,key:++nextId,demo:true,up:0,down:0,ip:'127.0.0.1',user:'lab-test',online:true,ttl:0,topics:[],received:0,sent:0})
+  record(id,'CONNACK','',err||'成功 · 新会话','协议',err?'↓ 0x87':'↓ 0x00')
+ }
+ draw()
+}
+function wsSubmit(kind,v){
+ const c=demo()
+ if(!c)return say('请先连接')
+ if(kind==='wsSub'){
+  draft.sub=v.topic
+  if(!validFilter(v.topic))return say('请输入有效的普通主题过滤器')
+  const err=putSub(c,v.topic,1,true)
+  record(c.id,'SUBACK',v.topic,err||'QoS 1','协议','↓ #'+(++c.up)+' · '+(err?'0x87':'0x01'))
+ }else{
+  draft.pub=v.topic;draft.q=v.q;draft.msg=v.body
+  if(!v.topic||/[+#\0]/.test(v.topic))return say('发布主题不得为空或包含通配符')
+  if(!allowed('发布',v.topic)){record(c.id,'拒绝发布',v.topic,'未获授权','授权');draw();return}
+  published++;c.sent++
+  const packet=v.q==='1'?'#'+(++c.up):''
+  record(c.id,'PUBLISH ↑',v.topic,v.body,'协议',packet?'QoS 1 · '+packet:'QoS 0')
+  if(packet)record(c.id,'PUBACK',v.topic,'发布已接收','协议','↓ '+packet+' · 0x00')
+  const matches=c.topics.filter(([f])=>fits(f,v.topic))
+  if(matches.length){
+   if(!allowed('订阅',v.topic))record(c.id,'拦截投递',v.topic,'订阅授权不允许该主题','授权')
+   else{
+    const qos=Math.min(+v.q,Math.max(...matches.map(x=>x[1])))
+    c.received++;delivered++
+    record(c.id,'PUBLISH ↓',v.topic,v.body,'协议',qos?'QoS 1 · #'+(++c.down):'QoS 0')
+   }
+  }
+ }
+ draw()
+}
+function draw(){
+ let view=page==='dashboard'?dashboard():page==='clients'?clientList():page==='subscriptions'?subscriptionList():page==='retained'?planned(tab==='shared'?'shared':'retained'):['mqtt','log'].includes(page)?settings():page==='websocket'?ws():registry[page]?registryList():planned(page)
+ main.innerHTML=tabs()+view+'<footer>MQTT 控制台 · 一期交互原型　全部为模拟数据，刷新后重置</footer>'
+}
+function showRoute(raw){
+ if(modal.open)modal.close()
+ let [a,t,v]=(raw||first).slice(1).split('/')
+ if(!Object.hasOwn(labels,a)){a='dashboard';t='overview';v=''}
+ page=a
+ tab=titles[page]?Object.hasOwn(titles[page],t)?t:defaults[page]:t||''
+ param=v||''
+ last='/'+page+(tab?'/'+tab:'')+(param?'/'+param:'')
+ selectedMenu=groups.findIndex(g=>g[2].some(([k])=>k===page))
+ expanded=new Set([selectedMenu]);peek=false
+ filter='';who='';pageNo=1;state=page==='clients'?(tab==='online'?'在线':tab==='offline'?'离线':''):''
+ const resume=pendingView||history.state?.broker
+ pendingView=null
+ if(history.state?.broker)listOrigin=history.state.origin
+ const restore=resume?.path===last
+ if(restore)({filter,state,who,pageNo}=resume)
+ if(page==='subscriptions'&&tab==='subscription'&&param)try{who=decodeURIComponent(param)}catch{who=''}
+ menu();renderHeader();draw()
+ if(!restore&&page==='log-trace'&&tab==='client'&&client(param))editRow(-1,['trace-'+client(param).id,'客户端 ID',client(param).id])
+ el('nav')?.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
+ document.title=labels[page]+' · MQTT 控制台'
+ const seq=++sequence
+ main.focus({preventScroll:true})
+ function place(){
+  if(seq!==sequence)return
+  window.scrollTo(0,restore?resume.y:0)
+  const box=el('.tablebox')
+  if(box&&restore)box.scrollLeft=resume.x
+ }
+ place()
+ if(restore)requestAnimationFrame(place)
+}
+const leave=()=>{if(modal.open)modal.close()}
+function finder(){
+ popup('快速查找','<input type="search" autofocus aria-label="输入页面名称或客户端 ID" placeholder="输入页面名称或客户端 ID" id="find"><div class="finder"></div>')
+ lookup('')
+}
+function lookup(q){
+ const list=groups.flatMap(([name,_,items])=>items.map(([k,t])=>[name,t,k])).concat([['监控','节点','dashboard/nodes'],['监控','指标','dashboard/metrics'],['订阅管理','主题过滤器','subscriptions/topics']],clients.map(c=>['客户端',c.id,'clients/detail/'+c.key]))
+ el('.finder').innerHTML=list.filter(v=>v.join(' ').toLowerCase().includes(q.toLowerCase())).map(([name,t,k])=>`<button type="button" data-do="to:${k}">${h(t)}<small>${name}</small></button>`).join('')||'<p class="empty">未找到匹配项</p>'
+}
+function clickAction(act){
+ const [k,arg,subarg]=act.split(':'),i=Number(arg),c=client(i)
+ switch(k){
+ case 'to':return go(act.slice(3))
+ case 'returnList':pendingView=listOrigin;return go(listOrigin?.path||'clients')
+ case 'menu':return popup('MQTT 控制台','<div class="mobileNav">'+menu(true)+row(b('使用帮助','help'),b('显示设置','prefs'),b('快速查找','search'))+'</div>')
+ case 'search':return finder()
+ case 'help':return popup('使用帮助',note('本地交互原型。所有数据和操作仅供评审，刷新后重置。')+'<p>从在线连接数打开客户端列表，查看会话参数、订阅和日志追踪。可用 Ctrl / ⌘ + K 快速查找。</p>'+row(linkTo('查看客户端','clients'),linkTo('模拟收发','websocket')))
+ case 'prefs':return popup('控制台设置',fld('sidebar','桌面侧栏',mini?'收起':'展开',['展开','收起'])+fld('time','趋势时间',times[range-1],times),'保存',v=>{mini=v.sidebar==='收起';peek=false;range=times.indexOf(v.time)+1;menu()})
+ case 'fold':mini=!mini;peek=false;menu();return
+ case 'expand':
+  if(mini&&!peek){peek=true;expanded=new Set([i])}else if(expanded.has(i))expanded.delete(i);else expanded.add(i)
+  menu();el('nav').querySelectorAll('.group')[i].focus({preventScroll:true});return
+ case 'close':leave();return
+ case 'node':return popup('节点详情',nodeInfo()+row(linkTo('查看在线连接','clients/online'),linkTo('查看运行指标','dashboard/metrics')),'',null,true)
+ case 'chart':return popup(metrics[i],chart(i,true),'',null,true)
+ case 'resetChart':return ask('重置监控历史','清空本次演示的历史图表？当前连接和订阅不受影响。',()=>{statCleared=true},'重置')
+ case 'recover':statCleared=false;break
+ case 'next':pageNo++;break
+ case 'prev':pageNo--;break
+ case 'refresh':say('已读取当前模拟数据');break
+ case 'clear':filter='';state='';who='';pageNo=1
+  if(['clients','subscriptions'].includes(page)&&['online','offline'].includes(tab))return go('clients')
+  if(page==='subscriptions'&&param)return go('subscriptions')
+  break
+ case 'byTopic':return go('subscriptions/subscription/'+encodeURIComponent(act.slice(8)))
+ case 'kick':return ask('踢除客户端',`将断开 ${h(c.id)} 的模拟连接。${c.ttl?'会话及订阅仍按原期限保留。':'会话将结束，订阅随之清除。'}`,()=>dropClient(c),'踢除')
+ case 'addSub':return addSub(i)
+ case 'delSub':return ask('取消订阅','取消 '+h(c.id)+' 对 '+wire(c.topics[subarg][0])+' 的订阅？',()=>{
+  const [[t,q]]=c.topics.splice(+subarg,1)
+  if(page==='websocket'&&c.demo)record(c.id,'UNSUBACK',t,'取消成功','协议','↓ #'+(++c.up)+' · 0x00')
+  else audit(c,'取消订阅',t,'QoS '+q+' → 无 · 成功')
+ },'取消订阅')
+ case 'handover':return handover()
+ case 'lab':{
+  const op=labEnabled?'停用':'启用'
+  return popup(op+'测试用户',note(op+' lab-test 后，'+(labEnabled?'当前模拟连接将断开，重新连接会被拒绝。':'可以再次模拟连接。')+'预置业务客户端不受影响。'),op,()=>{
+   labEnabled=!labEnabled
+   if(!labEnabled&&demo())dropClient(demo())
+  },false,labEnabled)
+ }
+ case 'create':return editRow(-1)
+ case 'trace':return go('log-trace/client/'+c.key)
+ case 'switch':case 'logs':case 'edit':case 'view':case 'toggle':case 'delete':case 'probe':return changeItem(k,i)
+ case 'testMatch':{
+  const t=el('[name="topic"]').value,r=items(page)[i],hook=page==='webhook',ref=items('connector').find(x=>x[0]===r[2])
+  el('#probeResult').textContent=!t||/[+#]/.test(t)?'请输入不含通配符的主题':!r.at(-1)?'当前配置已停用':!fits(r[hook?2:1],t)?'主题未匹配':!hook&&!ref?.at(-1)?'主题匹配，连接器不可用':'主题匹配 · '+(hook?r[1]:ref[2])+' · 未实际发送';return
+ }
+ case 'connect':return connect()
+ case 'clearLog':events=[];break
+ default:return
+ }
+ draw()
+}
+root.addEventListener('click',e=>{
+ const a=e.target.closest('[data-do]')
+ if(a){clickAction(a.dataset.do);return}
+ if(peek&&!e.target.closest('aside')){peek=false;menu()}
+})
+el('aside').addEventListener('mouseleave',()=>{if(peek){peek=false;menu()}})
+root.addEventListener('input',e=>{
+ if(e.target.id==='find')lookup(e.target.value)
+ if(e.target.id==='wsid')draft.id=e.target.value
+ if(e.target.form?.id==='wsSub')draft.sub=e.target.value
+ if(e.target.form?.id==='wsPub'&&e.target.name==='body')el('#byteCount').textContent=bytes(e.target.value)+' 字节 · UTF-8，保留空格，可发空消息'
+ if(e.target.form?.id==='wsPub')draft[({body:'msg',q:'q',topic:'pub'})[e.target.name]]=e.target.value
+})
+root.addEventListener('change',e=>{
+ if(e.target.id==='range'){range=times.indexOf(e.target.value)+1;draw();el('#range').focus({preventScroll:true})}
+})
+root.addEventListener('submit',e=>{
+ e.preventDefault()
+ const form=e.target,v=Object.fromEntries(new FormData(form))
+ if(form.getAttribute('id')==='prompt'){
+  if(el('#find'))return el('.finder button')?.click()
+  if(!submit)return
+  const err=submit(v)
+  if(err){el('.error').textContent=err;return}
+  leave();draw();say('已更新模拟数据')
+ }else if(form.id==='filter'){filter=v.query;state=v.state||'';pageNo=1;draw()}
+ else if(form.id==='cfg'){
+  const entry=config[page==='log'?'log':tab]
+  const changes=entry.map(([name,old],j)=>String(old)!==v['f'+j]?`<p>${name}　${h(old)} → ${h(v['f'+j])}</p>`:'').join('')
+  if(!changes)return say('配置未修改')
+  popup('确认配置变更',changes+note('只保存当前原型内的设置。'),'确认保存',()=>{entry.forEach((r,j)=>r[1]=v['f'+j])})
+ }else if(form.id==='wsPub'||form.id==='wsSub')wsSubmit(form.id,v)
+})
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!modal.open)finder()}
+ if(e.key==='Escape'&&peek&&!modal.open){peek=false;menu()}
+})
+function loadRoute(){
+ const raw=location.hash.slice(1)
+ const path=raw.startsWith('/')&&Object.hasOwn(labels,raw.slice(1).split('/')[0])?raw:first
+ if((raw&&raw!==path)||new URLSearchParams(location.search).has('variant')){
+  const url=new URL(location.href)
+  url.searchParams.delete('variant')
+  url.hash=path
+  try{history.replaceState(null,'',url)}catch{}
+ }
+ showRoute(path)
+}
+window.addEventListener('popstate',loadRoute)
+loadRoute()
+})()
+</script>
+</body>
+</html>
+
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->

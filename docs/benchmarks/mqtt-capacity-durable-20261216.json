@@ -1,0 +1,100 @@
+{
+  "final": {
+    "broker_rss_kib": {
+      "connected": 87904,
+      "delivered": 131504,
+      "finished": 125408,
+      "ready": 9424,
+      "reconnected": 125408,
+      "released": 133104,
+      "subscribed": 46560
+    },
+    "confirmed_per_second": 2182.1,
+    "confirmed_seconds": 9.165461,
+    "connect_ms": {
+      "p50": 31.735,
+      "p95": 272.789,
+      "p99": 308.99
+    },
+    "connect_seconds": 20.637882,
+    "connections": 10000,
+    "delivered": 20000,
+    "delivery_ms": {
+      "p50": 2095.851,
+      "p95": 2572.137,
+      "p99": 2601.408
+    },
+    "dropped": 0,
+    "durable": true,
+    "hold_seconds": 0,
+    "messages_per_pair": 4,
+    "messages_per_second": 2453.2,
+    "occupied_after": 0,
+    "pairs": 5000,
+    "pattern": "exact",
+    "payload_bytes": 32,
+    "published": 20000,
+    "qos": 1,
+    "reconnect_ms": {
+      "p50": 4.722,
+      "p95": 11.152,
+      "p99": 115.25
+    },
+    "reconnect_seconds": 1.517209,
+    "reconnected": 10000,
+    "rejected_extra": 2,
+    "resumed": 5000,
+    "seconds": 8.152486,
+    "subscriptions": 5000,
+    "verified": 20000
+  },
+  "stream": {
+    "broker_rss_kib": {
+      "connected": 46480,
+      "delivered": 129952,
+      "finished": 115088,
+      "ready": 9504,
+      "reconnected": 112656,
+      "released": 58656,
+      "subscribed": 55536
+    },
+    "confirmed_per_second": 1953.0,
+    "confirmed_seconds": 10.240616,
+    "connect_ms": {
+      "p50": 39.23,
+      "p95": 437.507,
+      "p99": 515.56
+    },
+    "connect_seconds": 27.061298,
+    "connections": 10000,
+    "delivered": 20000,
+    "delivery_ms": {
+      "p50": 2435.451,
+      "p95": 2772.757,
+      "p99": 2783.357
+    },
+    "dropped": 0,
+    "durable": true,
+    "hold_seconds": 0,
+    "messages_per_pair": 4,
+    "messages_per_second": 2090.5,
+    "occupied_after": 0,
+    "pairs": 5000,
+    "pattern": "exact",
+    "payload_bytes": 32,
+    "published": 20000,
+    "qos": 1,
+    "reconnect_ms": {
+      "p50": 104.861,
+      "p95": 387.036,
+      "p99": 442.673
+    },
+    "reconnect_seconds": 26.033792,
+    "reconnected": 10000,
+    "rejected_extra": 2,
+    "resumed": 5000,
+    "seconds": 9.567024,
+    "subscriptions": 5000,
+    "verified": 20000
+  }
+}

@@ -1,0 +1,29 @@
+[package]
+name = "mqtt-auth"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+argon2 = "=0.5.3"
+base64 = "0.22"
+ring = "0.17"
+stringprep = "0.1"
+getrandom = "0.4"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex = "0.4"
+subtle.workspace = true
+tokio.workspace = true
+zeroize = "1"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[lints]
+workspace = true

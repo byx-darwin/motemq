@@ -1,0 +1,45 @@
+[package]
+name = "motemq-server"
+description = "Laravel + Volo-HTTP server for motemq"
+categories = ["web-programming::http-server"]
+keywords = ["http", "server"]
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[dependencies]
+motemq-core.workspace = true
+motemq-server-support.workspace = true
+anyhow.workspace = true
+axum = { version = "0.8.9", default-features = false, features = ["tokio"] }
+http-body = "1"
+motore = "0.4.1"
+serde_json.workspace = true
+tokio.workspace = true
+tower = { version = "0.5.3", features = ["util"] }
+volo = "0.12.5"
+volo-http = { version = "=0.6.0", default-features = false, features = ["http1", "server"] }
+prost.workspace = true
+serde.workspace = true
+uuid = { version = "1", features = ["v4"] }
+tower-http = { version = "0.7", features = ["fs"] }
+clap = { version = "4.5", features = ["derive"] }
+
+[target.'cfg(unix)'.dependencies]
+mqtt-auth.workspace = true
+zeroize = "1"
+
+[features]
+management-store = ["laravel/database-postgres", "laravel/redis"]
+
+[dependencies.laravel]
+package = "laravel-rust"
+version = "=0.2.0"
+default-features = false
+
+[lints]
+workspace = true

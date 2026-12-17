@@ -1,0 +1,45 @@
+{
+  "broker_rss_kib": {
+    "connected": 106608,
+    "delivered": 114720,
+    "finished": 115120,
+    "ready": 9488,
+    "reconnected": 115024,
+    "released": 114928,
+    "subscribed": 110784
+  },
+  "connect_ms": {
+    "p50": 4.312,
+    "p95": 7.859,
+    "p99": 33.038
+  },
+  "connect_seconds": 0.992361,
+  "connections": 10000,
+  "delivered": 20000,
+  "delivery_ms": {
+    "p50": 100.523,
+    "p95": 144.909,
+    "p99": 148.118
+  },
+  "dropped": 0,
+  "hold_seconds": 30,
+  "messages_per_pair": 4,
+  "messages_per_second": 39583.6,
+  "occupied_after": 0,
+  "pairs": 5000,
+  "pattern": "exact",
+  "payload_bytes": 32,
+  "published": 20000,
+  "qos": 1,
+  "reconnect_ms": {
+    "p50": 4.034,
+    "p95": 6.808,
+    "p99": 88.876
+  },
+  "reconnect_seconds": 1.072257,
+  "reconnected": 10000,
+  "rejected_extra": 2,
+  "seconds": 0.505259,
+  "subscriptions": 5000,
+  "verified": 20000
+}

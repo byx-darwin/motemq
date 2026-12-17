@@ -1,0 +1,1034 @@
+{
+  "summary": {
+    "32x96": {
+      "pairs": 4,
+      "lower_p99_pairs": 2,
+      "median_p99_delta_ms": 1.118,
+      "rate": {
+        "base": 6191.0,
+        "final": 6304.55,
+        "change_percent": 1.83
+      },
+      "p50_ms": {
+        "base": 4.8225,
+        "final": 4.772,
+        "change_percent": -1.05
+      },
+      "p95_ms": {
+        "base": 7.936,
+        "final": 7.917,
+        "change_percent": -0.24
+      },
+      "p99_ms": {
+        "base": 12.7285,
+        "final": 13.4955,
+        "change_percent": 6.03
+      },
+      "commits": {
+        "base": 104.5,
+        "final": 102.5,
+        "change_percent": -1.91
+      },
+      "delivery_p99_ms": {
+        "base": 12.756,
+        "final": 13.634,
+        "change_percent": 6.88
+      },
+      "written_bytes": {
+        "base": 1691648.0,
+        "final": 1665024.0,
+        "change_percent": -1.57
+      },
+      "finished_rss_kib": {
+        "base": 13128.0,
+        "final": 13208.0,
+        "change_percent": 0.61
+      }
+    },
+    "512x1024": {
+      "pairs": 2,
+      "lower_p99_pairs": 2,
+      "median_p99_delta_ms": -9.578,
+      "rate": {
+        "base": 34158.8,
+        "final": 36678.95,
+        "change_percent": 7.38
+      },
+      "p50_ms": {
+        "base": 13.4225,
+        "final": 13.0625,
+        "change_percent": -2.68
+      },
+      "p95_ms": {
+        "base": 22.6665,
+        "final": 19.9855,
+        "change_percent": -11.83
+      },
+      "p99_ms": {
+        "base": 39.083,
+        "final": 29.505,
+        "change_percent": -24.51
+      },
+      "commits": {
+        "base": 4315.0,
+        "final": 5627.5,
+        "change_percent": 30.42
+      },
+      "delivery_p99_ms": {
+        "base": 39.222,
+        "final": 29.6375,
+        "change_percent": -24.44
+      },
+      "written_bytes": {
+        "base": 184555520.0,
+        "final": 206245888.0,
+        "change_percent": 11.75
+      },
+      "finished_rss_kib": {
+        "base": 61920.0,
+        "final": 86952.0,
+        "change_percent": 40.43
+      }
+    },
+    "512x256": {
+      "pairs": 8,
+      "lower_p99_pairs": 6,
+      "median_p99_delta_ms": -12.655,
+      "rate": {
+        "base": 32311.55,
+        "final": 32294.65,
+        "change_percent": -0.05
+      },
+      "p50_ms": {
+        "base": 14.636,
+        "final": 14.554,
+        "change_percent": -0.56
+      },
+      "p95_ms": {
+        "base": 25.3785,
+        "final": 23.44,
+        "change_percent": -7.64
+      },
+      "p99_ms": {
+        "base": 40.189,
+        "final": 34.6345,
+        "change_percent": -13.82
+      },
+      "commits": {
+        "base": 719.5,
+        "final": 740.0,
+        "change_percent": 2.85
+      },
+      "delivery_p99_ms": {
+        "base": 40.424,
+        "final": 34.9375,
+        "change_percent": -13.57
+      },
+      "written_bytes": {
+        "base": 39510016.0,
+        "final": 39356416.0,
+        "change_percent": -0.39
+      },
+      "finished_rss_kib": {
+        "base": 58304.0,
+        "final": 75624.0,
+        "change_percent": 29.71
+      }
+    },
+    "512x512": {
+      "pairs": 8,
+      "lower_p99_pairs": 4,
+      "median_p99_delta_ms": 0.8,
+      "rate": {
+        "base": 29967.35,
+        "final": 32591.75,
+        "change_percent": 8.76
+      },
+      "p50_ms": {
+        "base": 15.743,
+        "final": 14.627,
+        "change_percent": -7.09
+      },
+      "p95_ms": {
+        "base": 25.9165,
+        "final": 23.4175,
+        "change_percent": -9.64
+      },
+      "p99_ms": {
+        "base": 45.224,
+        "final": 34.6845,
+        "change_percent": -23.31
+      },
+      "commits": {
+        "base": 1532.0,
+        "final": 1455.0,
+        "change_percent": -5.03
+      },
+      "delivery_p99_ms": {
+        "base": 45.367,
+        "final": 34.844,
+        "change_percent": -23.2
+      },
+      "written_bytes": {
+        "base": 81586176.0,
+        "final": 79366144.0,
+        "change_percent": -2.72
+      },
+      "finished_rss_kib": {
+        "base": 59512.0,
+        "final": 86112.0,
+        "change_percent": 44.7
+      }
+    },
+    "8x96": {
+      "pairs": 4,
+      "lower_p99_pairs": 1,
+      "median_p99_delta_ms": 4.699,
+      "rate": {
+        "base": 1732.0,
+        "final": 1722.2,
+        "change_percent": -0.57
+      },
+      "p50_ms": {
+        "base": 4.062,
+        "final": 4.025,
+        "change_percent": -0.91
+      },
+      "p95_ms": {
+        "base": 7.389,
+        "final": 8.054,
+        "change_percent": 9.0
+      },
+      "p99_ms": {
+        "base": 9.519,
+        "final": 13.644,
+        "change_percent": 43.33
+      },
+      "commits": {
+        "base": 102.0,
+        "final": 102.0,
+        "change_percent": 0.0
+      },
+      "delivery_p99_ms": {
+        "base": 9.6015,
+        "final": 14.722,
+        "change_percent": 53.33
+      },
+      "written_bytes": {
+        "base": 1214464.0,
+        "final": 1228800.0,
+        "change_percent": 1.18
+      },
+      "finished_rss_kib": {
+        "base": 11216.0,
+        "final": 11264.0,
+        "change_percent": 0.43
+      }
+    },
+    "mixed": {
+      "pairs": 3,
+      "lower_p99_pairs": 1,
+      "median_p99_delta_ms": 1.247,
+      "rate": {
+        "base": 4356.2,
+        "final": 4285.6,
+        "change_percent": -1.62
+      },
+      "p50_ms": {
+        "base": 4.988,
+        "final": 4.955,
+        "change_percent": -0.66
+      },
+      "p95_ms": {
+        "base": 7.667,
+        "final": 7.48,
+        "change_percent": -2.44
+      },
+      "p99_ms": {
+        "base": 10.574,
+        "final": 11.266,
+        "change_percent": 6.54
+      },
+      "written_bytes": {
+        "base": 23298048,
+        "final": 23146496,
+        "change_percent": -0.65
+      },
+      "finished_rss_kib": {
+        "base": 39872,
+        "final": 48528,
+        "change_percent": 21.71
+      }
+    }
+  },
+  "metadata": {
+    "512x256-base": {
+      "broker_sha256": "7ed36769393649a31129b0fc15371dd66bf6c0999bd46b8077ab6abfa5c92202",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 1024,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 256,
+        "pairs": 512,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 512,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "512x256-final": {
+      "broker_sha256": "6d59330e9af1804e4dca7f7d8f8ee54987ff0dd0a52e26d134794755761568e9",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 1024,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 256,
+        "pairs": 512,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 512,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "512x1024-base": {
+      "broker_sha256": "7ed36769393649a31129b0fc15371dd66bf6c0999bd46b8077ab6abfa5c92202",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 1024,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 1024,
+        "pairs": 512,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 512,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "512x1024-final": {
+      "broker_sha256": "6d59330e9af1804e4dca7f7d8f8ee54987ff0dd0a52e26d134794755761568e9",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 1024,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 1024,
+        "pairs": 512,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 512,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "512x512-base": {
+      "broker_sha256": "7ed36769393649a31129b0fc15371dd66bf6c0999bd46b8077ab6abfa5c92202",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 1024,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 512,
+        "pairs": 512,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 512,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "512x512-final": {
+      "broker_sha256": "6d59330e9af1804e4dca7f7d8f8ee54987ff0dd0a52e26d134794755761568e9",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 1024,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 512,
+        "pairs": 512,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 512,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "32x96-base": {
+      "broker_sha256": "7ed36769393649a31129b0fc15371dd66bf6c0999bd46b8077ab6abfa5c92202",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 64,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 96,
+        "pairs": 32,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 32,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "32x96-final": {
+      "broker_sha256": "6d59330e9af1804e4dca7f7d8f8ee54987ff0dd0a52e26d134794755761568e9",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 64,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 96,
+        "pairs": 32,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 32,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "8x96-base": {
+      "broker_sha256": "7ed36769393649a31129b0fc15371dd66bf6c0999bd46b8077ab6abfa5c92202",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 16,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 96,
+        "pairs": 8,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 8,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "8x96-final": {
+      "broker_sha256": "6d59330e9af1804e4dca7f7d8f8ee54987ff0dd0a52e26d134794755761568e9",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "load",
+      "schema": 1,
+      "scripts": {
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "capacity": false,
+        "clients": 16,
+        "disk_io": true,
+        "durable": true,
+        "hold_seconds": 0,
+        "messages": 96,
+        "pairs": 8,
+        "pattern": "exact",
+        "payload_bytes": 32,
+        "publisher_protocol": "5.0",
+        "publishers": 8,
+        "qos": 1,
+        "reconnect": false,
+        "subscriber_protocol": "3.1.1",
+        "tls": false,
+        "transport": "TCP",
+        "window": 1
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "mixed-base": {
+      "broker_sha256": "7ed36769393649a31129b0fc15371dd66bf6c0999bd46b8077ab6abfa5c92202",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "fanout",
+      "schema": 1,
+      "scripts": {
+        "mqtt_fanout.py": "e8f640c194f0e3365b48c3d1f4aba23c0c8d55b6ed421e522df577f85f7d70be",
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "ack_barrier": false,
+        "clients": 137,
+        "disk_io": true,
+        "durable": true,
+        "hold_first": false,
+        "messages": 12288,
+        "pattern": "local/jobs/+",
+        "payload_bytes": 128,
+        "publisher_protocol": "5.0",
+        "publishers": 1,
+        "qos": 1,
+        "rate": 0,
+        "recycle": 0,
+        "seconds": 0,
+        "subscriber_protocol": "3.1.1",
+        "subscribers": 8,
+        "transport": "TCP",
+        "window": 32,
+        "workers": 128
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    },
+    "mixed-final": {
+      "broker_sha256": "6d59330e9af1804e4dca7f7d8f8ee54987ff0dd0a52e26d134794755761568e9",
+      "cli_sha256": "099d700673e0bb2aae93a2ea770bdd52e7ff6708a36f496da61d2d8cc854b823",
+      "hardware": {
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logical_cpus": 10,
+        "memory_bytes": 17179869184,
+        "os": "Darwin",
+        "os_version": "27.2.1",
+        "release": "27.2.0",
+        "storage": {
+          "filesystem": "apfs",
+          "interface": "Apple Fabric",
+          "medium": "ssd"
+        }
+      },
+      "python": "3.9.6",
+      "runner": "fanout",
+      "schema": 1,
+      "scripts": {
+        "mqtt_fanout.py": "e8f640c194f0e3365b48c3d1f4aba23c0c8d55b6ed421e522df577f85f7d70be",
+        "mqtt_load.py": "5a70d5c0eccb93d8674d14056a3370241a65ff53f8655618ba8c8bdf3b89ffc7",
+        "mqtt_observation.py": "0eae35452de296b8afb0de3d3022ff985513d773c34926b3d4ea78f9eeaa9f97",
+        "test_broker.py": "a2326905cb63102c4d2530c06428928cb9954a4a6170a11a6e1e4d4592f5880f"
+      },
+      "workload": {
+        "ack_barrier": false,
+        "clients": 137,
+        "disk_io": true,
+        "durable": true,
+        "hold_first": false,
+        "messages": 12288,
+        "pattern": "local/jobs/+",
+        "payload_bytes": 128,
+        "publisher_protocol": "5.0",
+        "publishers": 1,
+        "qos": 1,
+        "rate": 0,
+        "recycle": 0,
+        "seconds": 0,
+        "subscriber_protocol": "3.1.1",
+        "subscribers": 8,
+        "transport": "TCP",
+        "window": 32,
+        "workers": 128
+      },
+      "workspace": {
+        "fjall_lock": "3.1.13",
+        "head": "6d45c6250879d7e74ab6edfab9caefd7871c1ecf",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    }
+  },
+  "verification": {
+    "verified": 9082880,
+    "dropped": 0,
+    "rust_passed": 35,
+    "python_passed": 73,
+    "kill_rounds": 60
+  },
+  "diagnostic": {
+    "512x512-1-gcbase": {
+      "registrations_us": [
+        32470,
+        13895,
+        19244,
+        12919,
+        28850,
+        44353,
+        18794,
+        29990,
+        21126,
+        27921,
+        36779,
+        37884
+      ],
+      "rotation_active_bytes_entries_total_bytes": [
+        [
+          6946484,
+          75378,
+          12812687
+        ],
+        [
+          8454755,
+          57295,
+          11589873
+        ],
+        [
+          5162534,
+          56086,
+          6838306
+        ],
+        [
+          6688141,
+          44597,
+          12677627
+        ],
+        [
+          8422644,
+          91504,
+          10465784
+        ],
+        [
+          7015703,
+          46668,
+          12960271
+        ],
+        [
+          8767278,
+          95248,
+          11130627
+        ],
+        [
+          7117974,
+          47293,
+          12814214
+        ],
+        [
+          8722006,
+          94756,
+          11246530
+        ],
+        [
+          7206323,
+          47860,
+          12816471
+        ],
+        [
+          8646036,
+          93931,
+          11176562
+        ],
+        [
+          3882359,
+          25822,
+          5474449
+        ]
+      ]
+    },
+    "512x512-1-gcfinal": {
+      "registrations_us": [
+        33735,
+        23976,
+        15714,
+        25590,
+        33758
+      ],
+      "rotation_active_bytes_entries_total_bytes": [
+        [
+          14195892,
+          154136,
+          26025757
+        ],
+        [
+          16816603,
+          112538,
+          22795411
+        ],
+        [
+          17035842,
+          185078,
+          26249672
+        ],
+        [
+          16518559,
+          109303,
+          25285997
+        ],
+        [
+          17027338,
+          185074,
+          23930513
+        ]
+      ]
+    }
+  },
+  "storage_source_sha256": {
+    "base": "2affa3836e4c525658dc549f96d77a7a600dc9f7f3f36be3bf5a8501c3435fe8",
+    "final": "bb87ccd68387a64bbbe5ca42bdc8996d6b8360f72aa30b3eb0f609b4d46e7dc4"
+  },
+  "unpaired": [
+    {
+      "series": "control",
+      "workload": "mixed",
+      "trial": "2",
+      "version": "base",
+      "order": 2,
+      "compiler_at_start": "False",
+      "started_at": "2026-12-16T17:03:15+00:00",
+      "run_id": "295351ca93824cc3974895a8921e2e47",
+      "paired": "no",
+      "error": "Unexpected PUBACK reason 0x97 for packet 979"
+    },
+    {
+      "series": "control",
+      "workload": "mixed",
+      "trial": "2",
+      "version": "final",
+      "order": 1,
+      "compiler_at_start": "False",
+      "started_at": "2026-12-16T17:03:11+00:00",
+      "run_id": "223af941707e4a81a27b04c7b05b10e6",
+      "paired": "no",
+      "error": "",
+      "published": 12288,
+      "verified": 110592,
+      "dropped": 0,
+      "rate": 4113.9,
+      "p50_ms": 4.99,
+      "p95_ms": 7.873,
+      "p99_ms": 9.453,
+      "written_bytes": 23228416,
+      "finished_rss_kib": 48672
+    }
+  ]
+}

@@ -1,0 +1,2510 @@
+{
+  "sha256": {
+    "base": "429113b00e67bb4f1b7b06c0ea4adc798599000545bdecfc0a8f3915211bc7df",
+    "bounded": "144d2c07ce3853265b89cfbc1174fca4eb3d248ae3e3bbb752b9a925cc32f43d"
+  },
+  "source_sha256": {
+    "Cargo.lock": "1b396f93d64ff11cfc1bfd72e23ee7645618fa3a87a138e866e33d9029155966",
+    "apps/broker/src/session.rs": "95f3499ed483e430c269d0d25c0ee51291d1bf238b452a4f5453c657b3c53ffb",
+    "crates/mqtt-router/src/lib.rs": "f4bbf0d79c447aebcf745ce03578d1819b5095c185948673757073a8962de3fe",
+    "crates/mqtt-router/src/shared.rs": "1548a8b72405e893a1ee90af572d78a84eda416495d10f1afcfeda919561f641",
+    "crates/mqtt-router/src/writes.rs": "c734fb65d545faca728975291aebe60e8e743f6af65394489a5d4eef9e456684",
+    "tests/mqtt_load.py": "9b6920f51c92ab9df7467f5157d5474db23ffea0da3e98d77cf2c52f03e3918b",
+    "tests/mqtt_fanout.py": "445767f17f56998313459ec9d6a1f663cfa003f0d698b08039137843b85ed008",
+    "tests/mqtt_pressure.py": "77e0b6f14fcf33e333e55034fc2426c35070d647355bd147f49de1db54aa7271",
+    "tests/test_load.py": "0d9f45aec8ba726011d4fa968028548e8b4b3bb0576084d307c327008b4e6bc6",
+    "tests/test_shared.py": "aecb96fa2606d2f5c9ee171b599f28cb61be471ec19296b5835ce5fc86eee424"
+  },
+  "late_acks": {
+    "base": {
+      "runs": [
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1109,
+          "rejected": 43,
+          "verified": 2218
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1106,
+          "rejected": 46,
+          "verified": 2212
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1106,
+          "rejected": 46,
+          "verified": 2212
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        }
+      ],
+      "accepted": 6636,
+      "rejected": 276,
+      "verified": 13272
+    },
+    "bounded": {
+      "runs": [
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1150,
+          "rejected": 2,
+          "verified": 2300
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1151,
+          "rejected": 1,
+          "verified": 2302
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        }
+      ],
+      "accepted": 6909,
+      "rejected": 3,
+      "verified": 13818
+    }
+  },
+  "blocked": {
+    "base": {
+      "runs": [
+        {
+          "rejected": 384,
+          "burst_ms": [
+            14.158,
+            0.356,
+            0.274,
+            0.306,
+            0.335,
+            0.266,
+            0.331,
+            0.3,
+            0.26,
+            0.277,
+            0.33,
+            0.363
+          ],
+          "median_ms": 0.318
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            13.702,
+            0.297,
+            0.223,
+            0.273,
+            0.346,
+            0.264,
+            0.227,
+            0.191,
+            0.221,
+            0.231,
+            0.216,
+            0.207
+          ],
+          "median_ms": 0.229
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            16.797,
+            0.409,
+            0.36,
+            0.32,
+            0.261,
+            0.364,
+            0.256,
+            0.279,
+            0.383,
+            0.335,
+            0.347,
+            0.264
+          ],
+          "median_ms": 0.34099999999999997
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            12.592,
+            0.445,
+            0.366,
+            0.447,
+            0.387,
+            0.457,
+            0.38,
+            0.458,
+            0.44,
+            0.369,
+            0.539,
+            0.276
+          ],
+          "median_ms": 0.4425
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            11.925,
+            0.518,
+            0.39,
+            0.364,
+            0.399,
+            0.382,
+            0.376,
+            0.419,
+            0.246,
+            0.34,
+            0.363,
+            0.241
+          ],
+          "median_ms": 0.379
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            6.133,
+            0.242,
+            0.226,
+            0.281,
+            0.227,
+            0.251,
+            0.207,
+            0.237,
+            0.216,
+            0.212,
+            0.317,
+            0.218
+          ],
+          "median_ms": 0.23199999999999998
+        }
+      ],
+      "rejected": 2304,
+      "burst_median_ms": 0.3305
+    },
+    "bounded": {
+      "runs": [
+        {
+          "rejected": 384,
+          "burst_ms": [
+            13.784,
+            0.302,
+            0.235,
+            0.149,
+            0.145,
+            0.184,
+            0.156,
+            0.151,
+            0.147,
+            0.152,
+            0.156,
+            0.151
+          ],
+          "median_ms": 0.154
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            13.893,
+            1.19,
+            0.498,
+            0.26,
+            0.397,
+            0.663,
+            1.407,
+            0.281,
+            0.166,
+            0.259,
+            0.312,
+            0.261
+          ],
+          "median_ms": 0.35450000000000004
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            11.597,
+            0.328,
+            0.18,
+            0.152,
+            0.157,
+            0.148,
+            0.151,
+            0.144,
+            0.15,
+            0.148,
+            0.165,
+            0.225
+          ],
+          "median_ms": 0.1545
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            13.188,
+            0.517,
+            0.419,
+            0.426,
+            0.466,
+            0.186,
+            0.201,
+            0.376,
+            0.242,
+            0.17,
+            0.315,
+            0.477
+          ],
+          "median_ms": 0.39749999999999996
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            39.955,
+            0.373,
+            0.301,
+            0.305,
+            0.247,
+            0.195,
+            0.171,
+            0.211,
+            0.169,
+            0.166,
+            0.189,
+            0.2
+          ],
+          "median_ms": 0.20550000000000002
+        },
+        {
+          "rejected": 384,
+          "burst_ms": [
+            10.892,
+            0.307,
+            0.368,
+            0.331,
+            0.399,
+            0.399,
+            0.544,
+            0.206,
+            0.26,
+            0.251,
+            0.349,
+            0.278
+          ],
+          "median_ms": 0.33999999999999997
+        }
+      ],
+      "rejected": 2304,
+      "burst_median_ms": 0.2595
+    }
+  },
+  "late_repeat": {
+    "base": {
+      "runs": [
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1105,
+          "rejected": 47,
+          "verified": 2210
+        }
+      ],
+      "accepted": 6630,
+      "rejected": 282,
+      "verified": 13260
+    },
+    "bounded": {
+      "runs": [
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1151,
+          "rejected": 1,
+          "verified": 2302
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        },
+        {
+          "windows": 48,
+          "size": 24,
+          "accepted": 1152,
+          "rejected": 0,
+          "verified": 2304
+        }
+      ],
+      "accepted": 6911,
+      "rejected": 1,
+      "verified": 13822
+    }
+  },
+  "blocked_window_1": {
+    "base": {
+      "runs": [
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            45.649,
+            0.196,
+            0.198,
+            0.187,
+            0.175,
+            0.185,
+            0.178,
+            0.168,
+            0.177,
+            0.172,
+            0.179,
+            0.163
+          ],
+          "median_ms": 0.1785
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            15.41,
+            0.941,
+            0.775,
+            0.509,
+            0.55,
+            0.643,
+            0.488,
+            0.497,
+            0.461,
+            0.44,
+            0.413,
+            0.445
+          ],
+          "median_ms": 0.503
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            12.286,
+            0.384,
+            0.351,
+            0.344,
+            0.344,
+            0.331,
+            0.347,
+            0.494,
+            0.458,
+            0.492,
+            0.459,
+            0.465
+          ],
+          "median_ms": 0.42100000000000004
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            12.112,
+            0.205,
+            0.198,
+            0.175,
+            0.175,
+            0.174,
+            0.175,
+            0.181,
+            0.189,
+            0.18,
+            0.179,
+            0.182
+          ],
+          "median_ms": 0.1805
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            12.17,
+            0.205,
+            0.2,
+            0.183,
+            0.18,
+            0.184,
+            0.176,
+            0.174,
+            0.245,
+            0.185,
+            0.207,
+            0.182
+          ],
+          "median_ms": 0.1845
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            4.094,
+            0.222,
+            0.211,
+            0.264,
+            0.213,
+            0.211,
+            0.363,
+            0.213,
+            0.31,
+            0.38,
+            0.243,
+            0.366
+          ],
+          "median_ms": 0.2535
+        }
+      ],
+      "rejected": 2304,
+      "burst_median_ms": 0.2175
+    },
+    "bounded": {
+      "runs": [
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            13.897,
+            0.212,
+            0.168,
+            0.186,
+            0.176,
+            0.177,
+            0.182,
+            0.172,
+            0.165,
+            0.168,
+            0.165,
+            0.168
+          ],
+          "median_ms": 0.174
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            12.48,
+            0.277,
+            0.153,
+            0.176,
+            0.161,
+            0.15,
+            0.144,
+            0.141,
+            0.141,
+            0.165,
+            0.207,
+            0.143
+          ],
+          "median_ms": 0.157
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            8.177,
+            0.231,
+            0.212,
+            0.239,
+            0.269,
+            0.254,
+            0.265,
+            0.249,
+            0.265,
+            0.258,
+            0.275,
+            0.256
+          ],
+          "median_ms": 0.257
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            8.57,
+            0.162,
+            0.154,
+            0.142,
+            0.143,
+            0.137,
+            0.135,
+            0.138,
+            0.143,
+            0.143,
+            0.151,
+            0.163
+          ],
+          "median_ms": 0.143
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            12.094,
+            0.249,
+            0.141,
+            0.179,
+            0.205,
+            0.186,
+            0.156,
+            0.138,
+            0.136,
+            0.138,
+            0.136,
+            0.14
+          ],
+          "median_ms": 0.1485
+        },
+        {
+          "window": 1,
+          "rejected": 384,
+          "burst_ms": [
+            11.843,
+            0.193,
+            0.144,
+            0.162,
+            0.19,
+            0.179,
+            0.177,
+            0.169,
+            0.17,
+            0.232,
+            0.174,
+            0.172
+          ],
+          "median_ms": 0.1755
+        }
+      ],
+      "rejected": 2304,
+      "burst_median_ms": 0.172
+    }
+  },
+  "blocked_window_32": {
+    "base": {
+      "runs": [
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            16.135,
+            0.221,
+            0.194,
+            0.195,
+            0.183,
+            0.178,
+            0.181,
+            0.182,
+            0.212,
+            0.234,
+            0.223,
+            0.221
+          ],
+          "median_ms": 0.20350000000000001
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            8.126,
+            0.622,
+            0.552,
+            0.576,
+            0.535,
+            0.204,
+            0.196,
+            0.193,
+            0.186,
+            0.194,
+            0.187,
+            0.188
+          ],
+          "median_ms": 0.2
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            20.692,
+            0.928,
+            1.02,
+            0.589,
+            0.51,
+            0.701,
+            0.46,
+            0.465,
+            0.43,
+            0.446,
+            0.446,
+            0.437
+          ],
+          "median_ms": 0.48750000000000004
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            13.17,
+            0.4,
+            0.365,
+            0.309,
+            0.344,
+            0.282,
+            0.192,
+            0.173,
+            0.2,
+            0.177,
+            0.204,
+            0.183
+          ],
+          "median_ms": 0.243
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            10.222,
+            0.269,
+            0.198,
+            0.19,
+            0.216,
+            0.187,
+            0.185,
+            0.179,
+            0.184,
+            0.188,
+            0.176,
+            0.173
+          ],
+          "median_ms": 0.1875
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            11.859,
+            0.232,
+            0.256,
+            0.344,
+            0.333,
+            0.332,
+            0.341,
+            0.32,
+            0.217,
+            0.229,
+            0.194,
+            0.209
+          ],
+          "median_ms": 0.28800000000000003
+        }
+      ],
+      "rejected": 2304,
+      "burst_median_ms": 0.226
+    },
+    "bounded": {
+      "runs": [
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            15.307,
+            2.415,
+            1.31,
+            2.447,
+            2.442,
+            2.441,
+            2.429,
+            2.426,
+            2.25,
+            2.422,
+            2.443,
+            2.438
+          ],
+          "median_ms": 2.4335
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            11.135,
+            2.499,
+            3.267,
+            2.458,
+            2.333,
+            2.296,
+            2.36,
+            2.477,
+            2.461,
+            2.423,
+            2.479,
+            2.414
+          ],
+          "median_ms": 2.4595000000000002
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            10.338,
+            2.442,
+            2.445,
+            2.479,
+            2.446,
+            2.426,
+            2.42,
+            2.42,
+            2.421,
+            2.309,
+            2.421,
+            2.418
+          ],
+          "median_ms": 2.4234999999999998
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            10.934,
+            2.448,
+            2.461,
+            2.466,
+            2.678,
+            2.462,
+            2.456,
+            2.463,
+            2.433,
+            2.451,
+            2.466,
+            2.444
+          ],
+          "median_ms": 2.4615
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            10.699,
+            2.483,
+            2.532,
+            2.513,
+            2.422,
+            2.465,
+            2.448,
+            2.454,
+            2.452,
+            2.541,
+            2.501,
+            2.416
+          ],
+          "median_ms": 2.474
+        },
+        {
+          "window": 32,
+          "rejected": 384,
+          "burst_ms": [
+            10.344,
+            2.385,
+            2.467,
+            2.473,
+            2.476,
+            2.52,
+            2.342,
+            2.497,
+            2.5,
+            2.548,
+            2.528,
+            2.419
+          ],
+          "median_ms": 2.4865
+        }
+      ],
+      "rejected": 2304,
+      "burst_median_ms": 2.4515000000000002
+    }
+  },
+  "recovery": [
+    {
+      "trial": 1,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 2,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 3,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 4,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 5,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 6,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 7,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 8,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 9,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 10,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 11,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 12,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 13,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 14,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 15,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 16,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 17,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 18,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 19,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 20,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 21,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 22,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 23,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 24,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 25,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 0
+    },
+    {
+      "trial": 26,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 27,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 28,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 29,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 30,
+      "partial": false,
+      "earlier": 0,
+      "recovered": 8,
+      "dup": 8
+    },
+    {
+      "trial": 1,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 2,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 3,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 4,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 5,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 6,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 7,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 8,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 9,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 10,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 11,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 12,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 13,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 14,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 15,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 16,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 17,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 18,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 19,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 20,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 21,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 22,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 23,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 24,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 25,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 26,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 27,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 28,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 29,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    },
+    {
+      "trial": 30,
+      "partial": true,
+      "earlier": 0,
+      "recovered": 4,
+      "dup": 4
+    }
+  ],
+  "slow_worker": {
+    "ack_barrier": false,
+    "active_seconds": 181.728657,
+    "connections": 1033,
+    "deliveries_per_second": 3852.3,
+    "dropped": 0,
+    "durable": true,
+    "finished_rss_kib": 45072,
+    "finished_storage": {
+      "cacheBytes": 2322,
+      "commits": 12965,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 3641523
+    },
+    "held_rounds": 38,
+    "max_rss_kib": 45312,
+    "messages_per_round": 2047,
+    "min_rss_kib": 23168,
+    "occupied_after": 0,
+    "payload_bytes": 512,
+    "published": 77786,
+    "publishes_per_second": 428.0,
+    "rate": 512,
+    "ready_rss_kib": 23168,
+    "ready_storage": {
+      "cacheBytes": 2322,
+      "commits": 38,
+      "pendingDeliveries": 0,
+      "writeBufferBytes": 218730
+    },
+    "reconnects": 5,
+    "rounds": 38,
+    "samples": [
+      {
+        "cycles": 0,
+        "elapsed": 4.812,
+        "publish_ack_ms": {
+          "first": 44.224,
+          "p50": 11.684,
+          "p95": 35.016,
+          "p99": 44.766
+        },
+        "published": 2047,
+        "rss_kib": 31312,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 404,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 6166031
+        },
+        "window_ms": {
+          "first": 73.151,
+          "p50": 19.974,
+          "p95": 64.01,
+          "p99": 73.151
+        },
+        "written_bytes": 9867264
+      },
+      {
+        "cycles": 1,
+        "elapsed": 39.457,
+        "publish_ack_ms": {
+          "first": 18.44,
+          "p50": 22.601,
+          "p95": 51.492,
+          "p99": 201.209
+        },
+        "published": 16376,
+        "rss_kib": 42512,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 2835,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 3404234
+        },
+        "window_ms": {
+          "first": 28.518,
+          "p50": 34.915,
+          "p95": 70.987,
+          "p99": 265.119
+        },
+        "written_bytes": 79749120
+      },
+      {
+        "cycles": 2,
+        "elapsed": 70.289,
+        "publish_ack_ms": {
+          "first": 10.825,
+          "p50": 16.678,
+          "p95": 32.488,
+          "p99": 47.422
+        },
+        "published": 28658,
+        "rss_kib": 40240,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 4730,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 5689624
+        },
+        "window_ms": {
+          "first": 24.324,
+          "p50": 26.191,
+          "p95": 46.791,
+          "p99": 60.089
+        },
+        "written_bytes": 136486912
+      },
+      {
+        "cycles": 3,
+        "elapsed": 105.034,
+        "publish_ack_ms": {
+          "first": 24.533,
+          "p50": 18.516,
+          "p95": 37.046,
+          "p99": 43.475
+        },
+        "published": 42987,
+        "rss_kib": 35984,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 6980,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 6718319
+        },
+        "window_ms": {
+          "first": 41.828,
+          "p50": 29.075,
+          "p95": 53.446,
+          "p99": 59.306
+        },
+        "written_bytes": 203546624
+      },
+      {
+        "cycles": 4,
+        "elapsed": 136.578,
+        "publish_ack_ms": {
+          "first": 9.955,
+          "p50": 17.438,
+          "p95": 32.015,
+          "p99": 50.344
+        },
+        "published": 57316,
+        "rss_kib": 44480,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 9633,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 5805769
+        },
+        "window_ms": {
+          "first": 26.488,
+          "p50": 26.488,
+          "p95": 52.383,
+          "p99": 66.431
+        },
+        "written_bytes": 277835776
+      },
+      {
+        "cycles": 5,
+        "elapsed": 170.357,
+        "publish_ack_ms": {
+          "first": 13.346,
+          "p50": 15.594,
+          "p95": 32.994,
+          "p99": 38.738
+        },
+        "published": 71645,
+        "rss_kib": 43888,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 11966,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 8179739
+        },
+        "window_ms": {
+          "first": 26.605,
+          "p50": 27.87,
+          "p95": 52.075,
+          "p99": 65.463
+        },
+        "written_bytes": 362819584
+      },
+      {
+        "cycles": 5,
+        "elapsed": 184.29,
+        "publish_ack_ms": {
+          "first": 10.193,
+          "p50": 15.412,
+          "p95": 29.658,
+          "p99": 51.754
+        },
+        "published": 77786,
+        "rss_kib": 45072,
+        "storage": {
+          "cacheBytes": 2322,
+          "commits": 12965,
+          "pendingDeliveries": 0,
+          "writeBufferBytes": 3641523
+        },
+        "window_ms": {
+          "first": 30.468,
+          "p50": 28.232,
+          "p95": 52.826,
+          "p99": 73.913
+        },
+        "written_bytes": 392187904
+      }
+    ],
+    "seconds": 184.29,
+    "subscribers": 8,
+    "verified": 700074,
+    "window": 16,
+    "worker_max": 76,
+    "worker_min": 38,
+    "workers": 1024,
+    "written_bytes": 392187904,
+    "written_per_payload_byte": 1.094
+  },
+  "summary": [
+    {
+      "case": "p8",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          312.5,
+          257.0
+        ],
+        "rate": [
+          360.95000000000005,
+          404.15
+        ],
+        "p50": [
+          16.8355,
+          16.974
+        ],
+        "p95": [
+          26.6045,
+          30.6575
+        ],
+        "p99": [
+          38.0205,
+          40.980500000000006
+        ],
+        "delivery_p99": [
+          45.953500000000005,
+          40.983000000000004
+        ]
+      },
+      "percent": {
+        "commits": -17.76,
+        "rate": 11.97,
+        "p50": 0.82,
+        "p95": 15.23,
+        "p99": 7.79,
+        "delivery_p99": -10.82
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 5,
+        "p50": 2,
+        "p95": 2,
+        "p99": 3,
+        "delivery_p99": 4
+      }
+    },
+    {
+      "case": "p32",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          315.0,
+          257.0
+        ],
+        "rate": [
+          1339.3,
+          1997.9499999999998
+        ],
+        "p50": [
+          19.5045,
+          16.6175
+        ],
+        "p95": [
+          29.798499999999997,
+          26.0275
+        ],
+        "p99": [
+          33.2735,
+          29.583
+        ],
+        "delivery_p99": [
+          46.018,
+          29.658
+        ]
+      },
+      "percent": {
+        "commits": -18.41,
+        "rate": 49.18,
+        "p50": -14.8,
+        "p95": -12.65,
+        "p99": -11.09,
+        "delivery_p99": -35.55
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 5,
+        "p50": 4,
+        "p95": 4,
+        "p99": 5,
+        "delivery_p99": 6
+      }
+    },
+    {
+      "case": "p128",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          246.0,
+          194.5
+        ],
+        "rate": [
+          4677.95,
+          7043.5
+        ],
+        "p50": [
+          20.9185,
+          16.505
+        ],
+        "p95": [
+          32.997,
+          33.463
+        ],
+        "p99": [
+          43.856,
+          44.846500000000006
+        ],
+        "delivery_p99": [
+          63.528999999999996,
+          44.871
+        ]
+      },
+      "percent": {
+        "commits": -20.93,
+        "rate": 50.57,
+        "p50": -21.1,
+        "p95": 1.41,
+        "p99": 2.26,
+        "delivery_p99": -29.37
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 6,
+        "p50": 3,
+        "p95": 3,
+        "p99": 3,
+        "delivery_p99": 6
+      }
+    },
+    {
+      "case": "p512",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          93.5,
+          74.0
+        ],
+        "rate": [
+          20927.2,
+          26161.2
+        ],
+        "p50": [
+          17.775,
+          17.4625
+        ],
+        "p95": [
+          35.9205,
+          31.472
+        ],
+        "p99": [
+          40.792500000000004,
+          39.635999999999996
+        ],
+        "delivery_p99": [
+          58.5115,
+          39.708
+        ]
+      },
+      "percent": {
+        "commits": -20.86,
+        "rate": 25.01,
+        "p50": -1.76,
+        "p95": -12.38,
+        "p99": -2.84,
+        "delivery_p99": -32.14
+      },
+      "wins": {
+        "commits": 4,
+        "rate": 5,
+        "p50": 2,
+        "p95": 4,
+        "p99": 5,
+        "delivery_p99": 5
+      }
+    },
+    {
+      "case": "idle",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          248.0,
+          197.0
+        ],
+        "rate": [
+          61.5,
+          73.3
+        ],
+        "p50": [
+          9.885,
+          10.0595
+        ],
+        "p95": [
+          18.2235,
+          16.945
+        ],
+        "p99": [
+          22.817,
+          20.887500000000003
+        ],
+        "delivery_p99": [
+          32.150999999999996,
+          21.046999999999997
+        ]
+      },
+      "percent": {
+        "commits": -20.56,
+        "rate": 19.19,
+        "p50": 1.77,
+        "p95": -7.02,
+        "p99": -8.46,
+        "delivery_p99": -34.54
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 5,
+        "p50": 4,
+        "p95": 5,
+        "p99": 4,
+        "delivery_p99": 5
+      }
+    },
+    {
+      "case": "edge",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 5,
+      "errors": [
+        1,
+        0
+      ],
+      "median": {
+        "commits": [
+          158,
+          160
+        ],
+        "rate": [
+          2378.4,
+          2263.2
+        ],
+        "p50": [
+          6.541,
+          6.509
+        ],
+        "p95": [
+          14.349,
+          13.443
+        ],
+        "p99": [
+          18.43,
+          22.433
+        ],
+        "delivery_p99": [
+          31.038,
+          46.341
+        ]
+      },
+      "percent": {
+        "commits": 1.27,
+        "rate": -4.84,
+        "p50": -0.49,
+        "p95": -6.31,
+        "p99": 21.72,
+        "delivery_p99": 49.3
+      },
+      "wins": {
+        "commits": 4,
+        "rate": 2,
+        "p50": 2,
+        "p95": 3,
+        "p99": 1,
+        "delivery_p99": 2
+      }
+    },
+    {
+      "case": "full",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 4,
+      "errors": [
+        2,
+        0
+      ],
+      "median": {
+        "commits": [
+          130.0,
+          133.0
+        ],
+        "rate": [
+          1530.75,
+          2033.65
+        ],
+        "p50": [
+          12.8965,
+          12.1995
+        ],
+        "p95": [
+          37.5145,
+          28.212999999999997
+        ],
+        "p99": [
+          213.23399999999998,
+          84.813
+        ],
+        "delivery_p99": [
+          216.1085,
+          133.518
+        ]
+      },
+      "percent": {
+        "commits": 2.31,
+        "rate": 32.85,
+        "p50": -5.4,
+        "p95": -24.79,
+        "p99": -60.23,
+        "delivery_p99": -38.22
+      },
+      "wins": {
+        "commits": 2,
+        "rate": 3,
+        "p50": 2,
+        "p95": 4,
+        "p99": 3,
+        "delivery_p99": 3
+      }
+    },
+    {
+      "case": "tiny",
+      "series": "loaded",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          258.0,
+          258.0
+        ],
+        "rate": [
+          860.8,
+          919.6
+        ],
+        "p50": [
+          8.167,
+          7.3945
+        ],
+        "p95": [
+          15.2985,
+          14.946000000000002
+        ],
+        "p99": [
+          17.396,
+          26.457
+        ],
+        "delivery_p99": [
+          17.676000000000002,
+          26.9965
+        ]
+      },
+      "percent": {
+        "commits": 0.0,
+        "rate": 6.83,
+        "p50": -9.46,
+        "p95": -2.3,
+        "p99": 52.09,
+        "delivery_p99": 52.73
+      },
+      "wins": {
+        "commits": 2,
+        "rate": 4,
+        "p50": 4,
+        "p95": 4,
+        "p99": 2,
+        "delivery_p99": 2
+      }
+    },
+    {
+      "case": "p8",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          285.0,
+          257.0
+        ],
+        "rate": [
+          861.2,
+          1000.6
+        ],
+        "p50": [
+          7.8565000000000005,
+          7.7204999999999995
+        ],
+        "p95": [
+          13.963999999999999,
+          11.416
+        ],
+        "p99": [
+          17.418,
+          16.278
+        ],
+        "delivery_p99": [
+          18.98,
+          16.315
+        ]
+      },
+      "percent": {
+        "commits": -9.82,
+        "rate": 16.19,
+        "p50": -1.73,
+        "p95": -18.25,
+        "p99": -6.54,
+        "delivery_p99": -14.04
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 6,
+        "p50": 5,
+        "p95": 6,
+        "p99": 4,
+        "delivery_p99": 5
+      }
+    },
+    {
+      "case": "p32",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          306.0,
+          258.0
+        ],
+        "rate": [
+          3414.45,
+          3988.75
+        ],
+        "p50": [
+          7.7844999999999995,
+          7.7684999999999995
+        ],
+        "p95": [
+          11.5725,
+          11.888
+        ],
+        "p99": [
+          16.6835,
+          17.2835
+        ],
+        "delivery_p99": [
+          19.4405,
+          17.299
+        ]
+      },
+      "percent": {
+        "commits": -15.69,
+        "rate": 16.82,
+        "p50": -0.21,
+        "p95": 2.73,
+        "p99": 3.6,
+        "delivery_p99": -11.02
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 6,
+        "p50": 3,
+        "p95": 2,
+        "p99": 2,
+        "delivery_p99": 5
+      }
+    },
+    {
+      "case": "p128",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          253.5,
+          197.0
+        ],
+        "rate": [
+          12164.25,
+          16300.7
+        ],
+        "p50": [
+          7.7065,
+          7.458500000000001
+        ],
+        "p95": [
+          12.773,
+          10.902000000000001
+        ],
+        "p99": [
+          17.7755,
+          15.798
+        ],
+        "delivery_p99": [
+          24.791,
+          15.871
+        ]
+      },
+      "percent": {
+        "commits": -22.29,
+        "rate": 34.0,
+        "p50": -3.22,
+        "p95": -14.65,
+        "p99": -11.12,
+        "delivery_p99": -35.98
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 6,
+        "p50": 5,
+        "p95": 4,
+        "p99": 4,
+        "delivery_p99": 5
+      }
+    },
+    {
+      "case": "p512",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          101.5,
+          85.0
+        ],
+        "rate": [
+          32948.399999999994,
+          39449.25
+        ],
+        "p50": [
+          11.9125,
+          11.942
+        ],
+        "p95": [
+          18.121,
+          17.375
+        ],
+        "p99": [
+          22.8995,
+          19.711
+        ],
+        "delivery_p99": [
+          30.5225,
+          19.978
+        ]
+      },
+      "percent": {
+        "commits": -16.26,
+        "rate": 19.73,
+        "p50": 0.25,
+        "p95": -4.12,
+        "p99": -13.92,
+        "delivery_p99": -34.55
+      },
+      "wins": {
+        "commits": 5,
+        "rate": 5,
+        "p50": 2,
+        "p95": 3,
+        "p99": 3,
+        "delivery_p99": 4
+      }
+    },
+    {
+      "case": "idle",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          342.0,
+          252.5
+        ],
+        "rate": [
+          74.7,
+          74.55
+        ],
+        "p50": [
+          4.914999999999999,
+          4.1495
+        ],
+        "p95": [
+          9.363,
+          7.9925
+        ],
+        "p99": [
+          13.493,
+          12.3605
+        ],
+        "delivery_p99": [
+          20.7695,
+          12.807500000000001
+        ]
+      },
+      "percent": {
+        "commits": -26.17,
+        "rate": -0.2,
+        "p50": -15.57,
+        "p95": -14.64,
+        "p99": -8.39,
+        "delivery_p99": -38.34
+      },
+      "wins": {
+        "commits": 6,
+        "rate": 1,
+        "p50": 6,
+        "p95": 5,
+        "p99": 3,
+        "delivery_p99": 5
+      }
+    },
+    {
+      "case": "edge",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          184.0,
+          170.0
+        ],
+        "rate": [
+          2919.3,
+          3057.6000000000004
+        ],
+        "p50": [
+          4.8785,
+          4.8325
+        ],
+        "p95": [
+          8.702,
+          8.332
+        ],
+        "p99": [
+          11.8315,
+          10.986
+        ],
+        "delivery_p99": [
+          19.53,
+          17.637999999999998
+        ]
+      },
+      "percent": {
+        "commits": -7.61,
+        "rate": 4.74,
+        "p50": -0.94,
+        "p95": -4.25,
+        "p99": -7.15,
+        "delivery_p99": -9.69
+      },
+      "wins": {
+        "commits": 5,
+        "rate": 5,
+        "p50": 4,
+        "p95": 2,
+        "p99": 3,
+        "delivery_p99": 4
+      }
+    },
+    {
+      "case": "full",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          176.0,
+          157.0
+        ],
+        "rate": [
+          3385.4,
+          3500.8
+        ],
+        "p50": [
+          5.1129999999999995,
+          5.0815
+        ],
+        "p95": [
+          8.7895,
+          9.0515
+        ],
+        "p99": [
+          13.237,
+          31.660999999999998
+        ],
+        "delivery_p99": [
+          22.15,
+          38.438500000000005
+        ]
+      },
+      "percent": {
+        "commits": -10.8,
+        "rate": 3.41,
+        "p50": -0.62,
+        "p95": 2.98,
+        "p99": 139.19,
+        "delivery_p99": 73.54
+      },
+      "wins": {
+        "commits": 2,
+        "rate": 2,
+        "p50": 2,
+        "p95": 2,
+        "p99": 2,
+        "delivery_p99": 2
+      }
+    },
+    {
+      "case": "tiny",
+      "series": "quiet",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 6,
+      "errors": [
+        0,
+        0
+      ],
+      "median": {
+        "commits": [
+          257.5,
+          257.0
+        ],
+        "rate": [
+          1731.6,
+          1778.75
+        ],
+        "p50": [
+          3.877,
+          3.852
+        ],
+        "p95": [
+          6.792,
+          6.7059999999999995
+        ],
+        "p99": [
+          9.457,
+          8.8185
+        ],
+        "delivery_p99": [
+          9.928,
+          9.3195
+        ]
+      },
+      "percent": {
+        "commits": -0.19,
+        "rate": 2.72,
+        "p50": -0.64,
+        "p95": -1.27,
+        "p99": -6.75,
+        "delivery_p99": -6.13
+      },
+      "wins": {
+        "commits": 2,
+        "rate": 4,
+        "p50": 4,
+        "p95": 2,
+        "p99": 5,
+        "delivery_p99": 4
+      }
+    },
+    {
+      "case": "full",
+      "series": "extended",
+      "builds": [
+        "base",
+        "bounded"
+      ],
+      "pairs": 1,
+      "errors": [
+        5,
+        0
+      ],
+      "median": {
+        "commits": [
+          561,
+          470
+        ],
+        "rate": [
+          3548.6,
+          3693.5
+        ],
+        "p50": [
+          4.93,
+          4.908
+        ],
+        "p95": [
+          8.403,
+          9.24
+        ],
+        "p99": [
+          24.989,
+          25.799
+        ],
+        "delivery_p99": [
+          30.652,
+          38.947
+        ]
+      },
+      "percent": {
+        "commits": -16.22,
+        "rate": 4.08,
+        "p50": -0.45,
+        "p95": 9.96,
+        "p99": 3.24,
+        "delivery_p99": 27.06
+      },
+      "wins": {
+        "commits": 1,
+        "rate": 1,
+        "p50": 1,
+        "p95": 0,
+        "p99": 0,
+        "delivery_p99": 0
+      }
+    }
+  ]
+}

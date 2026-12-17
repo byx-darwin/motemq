@@ -1,0 +1,25 @@
+[package]
+name = "motemq-core"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+prost.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+pbjson = "0.9"
+serde.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+
+[build-dependencies]
+prost-build = "0.14"
+pbjson-build = "0.9"
+protoc-bin-vendored = "3"
+
+[lints]
+workspace = true
